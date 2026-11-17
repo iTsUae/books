@@ -1,0 +1,678 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>English 1 — Grammar &amp; Words Magazine</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Lato:wght@300;400;700;900&family=Oswald:wght@400;600&display=swap">
+<style>
+:root{
+  --bg:#F5F2ED;--card:#FFFEF9;--ink:#1A1A1A;--muted:#6B6560;--line:rgba(26,26,26,.12);
+  --cobalt:#1F3FB0;--soft:rgba(31,63,176,.07);--ok:#2E7D4F;--okbg:rgba(46,125,79,.1);
+  --bad:#B3261E;--badbg:rgba(179,38,30,.08);
+  --serif:'Playfair Display',Georgia,serif;--sans:'Lato',system-ui,sans-serif;--caps:'Oswald',system-ui,sans-serif;
+}
+:root[data-theme=dark]{
+  --bg:#141210;--card:#1E1C18;--ink:#F0EDE7;--muted:#9A958D;--line:rgba(240,237,231,.12);
+  --cobalt:#90CAF9;--soft:rgba(144,202,249,.1);--ok:#81C995;--okbg:rgba(129,201,149,.1);
+  --bad:#F28B82;--badbg:rgba(242,139,130,.08);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;transition:background .3s,color .3s}
+button,input{font:inherit;color:inherit}
+
+/* HERO */
+.hero{position:relative;background:linear-gradient(135deg,#0D1B4B 0%,#1a3a7a 45%,#0a2855 70%,#061840 100%);color:#fff;overflow:hidden;padding:0 0 48px}
+.hero-geo{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.12}
+.hero-top-bar{display:flex;justify-content:space-between;align-items:center;padding:16px 32px;border-bottom:1px solid rgba(255,255,255,.12);font-family:var(--caps);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.65)}
+.hero-logo{font-size:13px;color:#fff;letter-spacing:.22em}
+.theme{width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:none;cursor:pointer;display:grid;place-items:center;color:#fff;transition:border-color .2s}
+.theme:hover{border-color:rgba(255,255,255,.8)}
+.theme svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round}
+.theme .sun,[data-theme=dark] .theme .moon{display:none}
+[data-theme=dark] .theme .sun{display:block}
+.hero-body{position:relative;z-index:2;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;max-width:1100px;margin:0 auto;padding:52px 32px 20px}
+.hero-eyebrow{font-family:var(--caps);font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:#4FC3F7;margin-bottom:16px;display:flex;align-items:center;gap:10px}
+.hero-eyebrow::before{content:'';display:block;width:32px;height:2px;background:#4FC3F7}
+.hero-title{font-family:var(--serif);font-size:clamp(56px,10vw,106px);line-height:.92;font-weight:900;letter-spacing:-.03em;color:#fff}
+.hero-title em{font-style:italic;color:#4FC3F7}
+.hero-subtitle{font-family:var(--serif);font-size:clamp(16px,2.5vw,22px);font-weight:400;color:rgba(255,255,255,.7);margin-top:20px;line-height:1.45;max-width:500px}
+.hero-meta{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+.hero-pill{background:rgba(79,195,247,.15);border:1px solid rgba(79,195,247,.4);border-radius:99px;padding:7px 16px;font-family:var(--caps);font-size:12px;letter-spacing:.1em;color:#4FC3F7}
+
+/* TOC */
+.toc-strip{background:#fff;border-top:4px solid #4FC3F7;padding:0 32px;display:flex;gap:0;overflow-x:auto;scrollbar-width:none}
+.toc-strip::-webkit-scrollbar{display:none}
+.toc-strip a{display:block;padding:15px 20px;font-family:var(--caps);font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:#333;text-decoration:none;border-bottom:3px solid transparent;white-space:nowrap;transition:color .2s,border-color .2s}
+.toc-strip a:hover{color:#1F3FB0;border-bottom-color:#1F3FB0}
+[data-theme=dark] .toc-strip{background:#1E1C18}
+[data-theme=dark] .toc-strip a{color:var(--muted)}
+[data-theme=dark] .toc-strip a:hover{color:var(--cobalt)}
+
+/* WRAP */
+.wrap{max-width:1100px;margin:0 auto;padding:0 24px 100px}
+
+/* UNIT */
+.unit{margin-top:68px}
+.unit-banner{position:relative;overflow:hidden;border-radius:18px;padding:40px 44px;display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:190px}
+.unit-label{font-family:var(--caps);font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:rgba(255,255,255,.8);margin-bottom:10px}
+.unit-title{font-family:var(--serif);font-size:clamp(34px,5vw,56px);font-weight:700;line-height:1.05;letter-spacing:-.02em;color:#fff}
+.unit-pages{font-family:var(--sans);font-size:13px;color:rgba(255,255,255,.6);margin-top:10px}
+.unit-banner-art{flex:none}
+.u1 .unit-banner{background:linear-gradient(135deg,#1A237E,#3949AB)}
+.u2 .unit-banner{background:linear-gradient(135deg,#1B5E20,#2E7D32)}
+.u3 .unit-banner{background:linear-gradient(135deg,#4A148C,#7B1FA2)}
+.uExp .unit-banner{background:linear-gradient(135deg,#BF360C,#E64A19)}
+.u4 .unit-banner{background:linear-gradient(135deg,#E65100,#F57C00)}
+.u5 .unit-banner{background:linear-gradient(135deg,#B71C1C,#C62828)}
+
+/* SEC */
+.sec{margin-top:36px}
+.sec-header{display:flex;align-items:center;gap:14px;margin-bottom:20px;padding-bottom:12px;border-bottom:2px solid var(--line)}
+.sec-icon{width:36px;height:36px;border-radius:50%;background:var(--cobalt);color:#fff;display:grid;place-items:center;flex:none}
+.sec-icon svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sec-title{font-family:var(--caps);font-size:22px;letter-spacing:.05em;font-weight:600}
+.sec-title small{display:block;font-family:var(--caps);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);font-weight:400;margin-top:2px}
+
+/* RULES */
+.rules-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px;margin-bottom:28px}
+.rule{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 24px;border-left:5px solid var(--cobalt);position:relative;overflow:hidden}
+.rule::before{content:'\201C';position:absolute;top:-8px;right:12px;font-family:var(--serif);font-size:90px;line-height:1;color:var(--cobalt);opacity:.07;pointer-events:none}
+.rule h4{font-family:var(--serif);font-size:19px;font-weight:700;margin-bottom:8px}
+.rule p{font-family:var(--sans);font-size:15px;line-height:1.65;color:var(--muted)}
+.rule p b,.rule b{color:var(--ink)}
+.rule .ex{margin-top:12px;padding:10px 14px;border-radius:8px;background:var(--soft);font-family:var(--serif);font-size:14px;line-height:1.65;color:var(--muted);border-left:3px solid var(--cobalt)}
+.rule .ex b{color:var(--ink)}
+
+/* PRACTICE */
+.kick{font-family:var(--caps);font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--cobalt);margin:28px 0 14px;display:flex;align-items:center;gap:10px}
+.kick::after{content:'';flex:1;height:1px;background:var(--cobalt);opacity:.3}
+
+/* Q CARDS */
+.q{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin-bottom:14px;transition:box-shadow .2s}
+.q:hover{box-shadow:0 4px 20px rgba(0,0,0,.07)}
+.q .n{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:var(--cobalt);color:#fff;font-family:var(--caps);font-size:12px;font-weight:600;margin-bottom:10px;letter-spacing:0}
+.q .t{font-family:var(--serif);font-size:19px;line-height:1.5;margin-bottom:14px;color:var(--ink)}
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+.opt{border:1.5px solid var(--line);background:var(--bg);border-radius:10px;padding:10px 18px;font-size:15px;cursor:pointer;text-align:left;font-family:var(--sans);transition:border-color .18s,background .18s,transform .1s}
+.opt:hover:not(:disabled){border-color:var(--cobalt);background:var(--soft);transform:translateY(-1px)}
+.opt:disabled{cursor:default}
+.opt.ok{border-color:var(--ok)!important;background:var(--okbg)!important;color:var(--ok)!important}
+.opt.bad{border-color:var(--bad)!important;background:var(--badbg)!important;color:var(--bad)!important}
+.type{display:flex;gap:8px;flex-wrap:wrap}
+.type input{flex:1;min-width:180px;border:1.5px solid var(--line);background:var(--bg);border-radius:10px;padding:10px 14px;font-size:16px;transition:border-color .2s;outline:none}
+.type input:focus{border-color:var(--cobalt)}
+.type input.ok{border-color:var(--ok)!important;background:var(--okbg)!important}
+.type input.bad{border-color:var(--bad)!important;background:var(--badbg)!important}
+.chk{border:1.5px solid var(--cobalt);background:var(--cobalt);color:#fff;border-radius:10px;padding:10px 20px;font-weight:700;cursor:pointer;font-family:var(--caps);letter-spacing:.06em;transition:opacity .2s}
+.chk:hover:not(:disabled){opacity:.85}
+.chk:disabled{opacity:.5;cursor:default}
+.ans{display:none;margin-top:14px;padding:12px 16px;border-radius:10px;background:var(--soft);border-left:3px solid var(--cobalt);font-family:var(--serif);font-size:15px;line-height:1.6}
+.q.done .ans{display:block}
+.ans b{font-family:var(--caps);font-size:11px;letter-spacing:.1em}
+
+/* WORD MATCH */
+.game{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;margin-bottom:14px}
+.game p.how{font-family:var(--sans);font-size:14px;color:var(--muted);margin-bottom:16px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:10px 16px}
+.cols>div{display:flex;flex-direction:column;gap:8px}
+.mi{border:1.5px solid var(--line);background:var(--bg);border-radius:10px;padding:10px 14px;font-size:14px;line-height:1.4;cursor:pointer;text-align:left;transition:border-color .18s,background .18s}
+.cols>div:first-child .mi{font-weight:700;font-family:var(--sans)}
+.mi:hover:not(:disabled){border-color:var(--cobalt);background:var(--soft)}
+.mi.sel{border-color:var(--cobalt)!important;background:var(--soft)!important;color:var(--cobalt)!important}
+.mi.ok{border-color:var(--ok)!important;background:var(--okbg)!important;color:var(--ok)!important;cursor:default}
+.mi.bad{border-color:var(--bad)!important}
+.mi:disabled{cursor:default}
+.gfoot{display:flex;justify-content:space-between;align-items:center;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.gs{font-family:var(--caps);font-size:13px;letter-spacing:.08em;color:var(--muted)}
+.gshow{border:1.5px solid var(--line);background:none;border-radius:8px;padding:8px 14px;font-weight:600;cursor:pointer;font-size:13px;transition:border-color .2s,color .2s}
+.gshow:hover{border-color:var(--cobalt);color:var(--cobalt)}
+
+/* BAR */
+.bar{position:sticky;bottom:14px;margin-top:32px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px;box-shadow:0 12px 40px -10px rgba(0,0,0,.3);backdrop-filter:blur(10px)}
+.bar strong{font-family:var(--caps);font-size:13px;letter-spacing:.05em}
+.bar .btns{display:flex;gap:8px}
+.bar button{border:1.5px solid var(--line);background:none;border-radius:10px;padding:9px 14px;font-weight:700;cursor:pointer;font-size:13px;font-family:var(--caps);letter-spacing:.05em;transition:border-color .2s,color .2s}
+.bar button:hover{border-color:var(--cobalt);color:var(--cobalt)}
+.bar .main{background:var(--cobalt);border-color:var(--cobalt);color:#fff}
+.bar .main:hover{opacity:.88;color:#fff;border-color:var(--cobalt)}
+
+/* RESULT */
+.result{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.55);display:grid;place-items:center;padding:16px;backdrop-filter:blur(4px)}
+.result[hidden]{display:none}
+.r-card{background:var(--card);color:var(--ink);border-radius:20px;width:min(640px,100%);max-height:calc(100vh - 32px);overflow-y:auto;padding:32px;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.r-top{display:flex;gap:22px;align-items:center;margin-bottom:24px}
+.r-grade{width:90px;height:90px;border-radius:50%;background:linear-gradient(135deg,var(--cobalt),#3f51b5);color:#fff;display:grid;place-items:center;font-family:var(--serif);font-size:44px;font-weight:700;flex:none;box-shadow:0 8px 24px rgba(31,63,176,.4)}
+.r-score{font-family:var(--serif);font-size:44px;font-weight:700;line-height:1}
+.r-msg{color:var(--muted);margin-top:6px;font-weight:700;font-family:var(--caps);letter-spacing:.05em;font-size:14px}
+.r-btns{display:flex;gap:10px;margin:20px 0 24px}
+.r-btns button{border:1.5px solid var(--line);background:none;border-radius:10px;padding:11px 18px;font-weight:700;cursor:pointer;font-family:var(--caps);letter-spacing:.05em}
+.r-btns .main{background:var(--cobalt);border-color:var(--cobalt);color:#fff}
+.r-card h3{font-family:var(--serif);font-size:20px;margin-bottom:12px}
+.r-list{list-style:none}
+.r-list li{border-top:1px solid var(--line);padding:12px 0 12px 14px;border-left:4px solid var(--ok)}
+.r-list li.r-bad{border-left-color:var(--bad)}
+.r-q{font-family:var(--serif);font-size:16px;line-height:1.4}
+.r-a{font-size:13px;color:var(--muted);margin-top:4px;font-family:var(--sans)}
+.r-bad .r-a b:last-child{color:var(--ok)}
+
+/* FOOTER */
+footer{margin-top:60px;padding:32px;text-align:center;border-top:1px solid var(--line);font-family:var(--caps);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+
+/* RESPONSIVE */
+@media(max-width:700px){
+  .hero-body{grid-template-columns:1fr;padding:36px 20px 16px}
+  .hero-cover-art{display:none}
+  .unit-banner{padding:28px 24px}
+  .unit-banner-art{display:none}
+  .wrap{padding:0 14px 100px}
+  .cols{grid-template-columns:1fr 1.3fr}
+  .mi{font-size:13px;padding:9px 10px}
+  .bar{flex-wrap:wrap}
+  .rules-grid{grid-template-columns:1fr}
+  .hero-title{font-size:52px}
+  .toc-strip{padding:0 12px}
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <svg class="hero-geo" viewBox="0 0 1200 500" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="950" cy="80" r="230" fill="#4FC3F7"/>
+    <circle cx="80" cy="420" r="160" fill="#90CAF9"/>
+    <circle cx="1120" cy="380" r="100" fill="#E3F2FD"/>
+    <rect x="300" y="180" width="90" height="90" rx="12" fill="#fff" transform="rotate(25,345,225)"/>
+    <rect x="680" y="300" width="55" height="55" rx="8" fill="#4FC3F7" transform="rotate(-15,707,327)"/>
+    <polygon points="580,40 625,120 535,120" fill="#fff"/>
+    <polygon points="140,90 172,155 108,155" fill="#4FC3F7"/>
+    <ellipse cx="400" cy="430" rx="130" ry="32" fill="#fff" transform="rotate(-10,400,430)"/>
+    <circle cx="45" cy="45" r="32" fill="#4FC3F7"/>
+    <circle cx="1160" cy="45" r="55" fill="#90CAF9"/>
+    <line x1="0" y1="250" x2="1200" y2="250" stroke="#fff" stroke-width="0.8"/>
+  </svg>
+
+  <div class="hero-top-bar">
+    <span class="hero-logo">✦ ENGLISH 1 MAGAZINE</span>
+    <span>Grammar &amp; Words · Term 1</span>
+    <button class="theme" id="theme" aria-label="Switch theme">
+      <svg class="moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+  </div>
+
+  <div class="hero-body">
+    <div class="hero-text">
+      <div class="hero-eyebrow">Issue 1 · 2026</div>
+      <h1 class="hero-title">Grammar<br><em>&amp; Words</em></h1>
+      <p class="hero-subtitle">Your complete interactive guide to Units 1–5. Read the rules, then practice by choosing the right answer.</p>
+      <div class="hero-meta">
+        <span class="hero-pill">5 Units</span>
+        <span class="hero-pill">Pages 8 – 70</span>
+        <span class="hero-pill">Interactive Quiz</span>
+        <span class="hero-pill">Word Match Game</span>
+      </div>
+    </div>
+    <div class="hero-cover-art">
+      <svg width="260" height="260" viewBox="0 0 260 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="30" y="80" width="90" height="120" rx="6" fill="rgba(255,255,255,0.15)" stroke="rgba(255,255,255,0.4)" stroke-width="2"/>
+        <rect x="140" y="80" width="90" height="120" rx="6" fill="rgba(255,255,255,0.15)" stroke="rgba(255,255,255,0.4)" stroke-width="2"/>
+        <rect x="118" y="78" width="24" height="124" rx="4" fill="rgba(79,195,247,0.5)"/>
+        <line x1="45" y1="105" x2="108" y2="105" stroke="rgba(255,255,255,0.4)" stroke-width="1.5"/>
+        <line x1="45" y1="118" x2="108" y2="118" stroke="rgba(255,255,255,0.4)" stroke-width="1.5"/>
+        <line x1="45" y1="131" x2="108" y2="131" stroke="rgba(255,255,255,0.4)" stroke-width="1.5"/>
+        <line x1="45" y1="144" x2="80" y2="144" stroke="rgba(79,195,247,0.6)" stroke-width="1.5"/>
+        <line x1="45" y1="157" x2="108" y2="157" stroke="rgba(255,255,255,0.4)" stroke-width="1.5"/>
+        <line x1="45" y1="170" x2="108" y2="170" stroke="rgba(255,255,255,0.4)" stroke-width="1.5"/>
+        <line x1="152" y1="105" x2="215" y2="105" stroke="rgba(255,255,255,0.4)" stroke-width="1.5"/>
+        <line x1="152" y1="118" x2="215" y2="118" stroke="rgba(255,255,255,0.4)" stroke-width="1.5"/>
+        <line x1="152" y1="131" x2="215" y2="131" stroke="rgba(255,255,255,0.4)" stroke-width="1.5"/>
+        <line x1="152" y1="144" x2="215" y2="144" stroke="rgba(255,255,255,0.4)" stroke-width="1.5"/>
+        <line x1="152" y1="157" x2="190" y2="157" stroke="rgba(79,195,247,0.6)" stroke-width="1.5"/>
+        <line x1="152" y1="170" x2="215" y2="170" stroke="rgba(255,255,255,0.4)" stroke-width="1.5"/>
+        <g transform="rotate(-30,200,60)">
+          <rect x="195" y="20" width="10" height="60" rx="2" fill="#FFD54F"/>
+          <polygon points="195,80 205,80 200,96" fill="#FFCC02"/>
+          <rect x="195" y="20" width="10" height="8" fill="#B0BEC5"/>
+        </g>
+        <text x="28" y="68" font-size="18" fill="#4FC3F7" opacity="0.9">✦</text>
+        <text x="210" y="220" font-size="14" fill="rgba(255,255,255,0.5)">✦</text>
+        <text x="78" y="232" font-size="11" fill="rgba(79,195,247,0.6)">✦</text>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<nav class="toc-strip" id="toc"></nav>
+
+<div class="wrap">
+  <div id="units"></div>
+  <div class="bar">
+    <strong id="score"></strong>
+    <div class="btns">
+      <button id="reveal">Finish</button>
+      <button class="main" id="again">New test</button>
+    </div>
+  </div>
+  <footer>© 2026 iTsUae · All rights reserved · English 1 Grammar &amp; Words Magazine</footer>
+</div>
+
+<div class="result" id="result" hidden></div>
+
+<script>
+const UNITS=[
+ {n:1,title:'Big Changes',pages:'Grammar p. 8, Form, Meaning and Function p. 16, Reading p. 12',
+  grammar:{rules:[
+    {h:'Simple present',p:'Use it for <b>facts</b>, <b>permanent situations</b>, and <b>habits and routines</b>.',ex:'Water <b>boils</b> at 100°C.<br>Riyadh <b>is</b> the capital.<br>I <b>have</b> breakfast at 6.'},
+    {h:'Present progressive',p:'Use it for actions happening <b>now</b>, situations <b>in progress</b> (developing and changing), and <b>temporary</b> situations. Form: <b>am / is / are + verb-ing</b>.',ex:'Look! It <b>is raining</b>.<br>Prices <b>are going up</b>.<br>He <b>is staying</b> with his uncle this month.'},
+    {h:'Permanent or temporary?',p:'Simple present = permanent. Present progressive = temporary.',ex:'Khalid <b>lives</b> in Dammam, but he <b>is studying</b> in Jeddah this year.'},
+    {h:'Simple past and present perfect',p:'Simple past: events that <b>began and ended</b> in the past. Present perfect (<b>have/has + past participle</b>): events that <b>began in the past and continue</b> into the present, or with no time given.',ex:'The first satellite <b>was launched</b> in 1957.<br>Our school <b>has used</b> tablets since 2020.'}],
+   q:[
+    ['Water ___ at 100°C.','boils','is boiling','A fact, so we use the simple present.'],
+    ['Look! The children ___ in the garden.','are playing','play','"Look!" tells us it\'s happening now, so we use the present progressive.'],
+    ['Currently, the number of visitors to our city ___.','is increasing','increases','"Currently" and a changing situation, so we use the present progressive.'],
+    ['The moon ___ around the Earth.','goes','is going','A fact of nature, so we use the simple present.'],
+    ['Ahmed works on Saturdays, but he ___ today.',"isn't working","doesn't work",'Only today is different. It\'s temporary, so we use the present progressive.'],
+    ['We ___ in this house since 2015.','have lived','lived','"Since 2015" and still true, so we use the present perfect.'],
+    ['She ___ her project last week.','finished','has finished','"Last week" is a finished time, so we use the simple past.'],
+    {t:'I (not see) ___ the sun since I arrived in London.',accept:["haven't seen",'have not seen'],why:'"Since I arrived" and continuing now, so we use the present perfect, negative.'},
+    ['What ___ of my idea?','do you think','are you thinking','"think" meaning "have an opinion" is not used in the progressive.'],
+    ['___ in your country in winter?','Does it snow','Is it snowing','A general fact about a place, so we use the simple present question.'],
+    ['Most international students ___ in dorms in their first year.','live','are living','A general situation, true every year, so we use the simple present.'],
+    ['The scientists ___ the cause of the problem yet.',"don't understand","aren't understanding",'"understand" is not used in the progressive.'],
+    ['Many countries ___ satellites into space.','have launched','launched','No time given, result now, so we use the present perfect.'],
+    ['When I ___ at the university, I got a nice room.','arrived','have arrived','A finished moment in the past, so we use the simple past.'],
+    {t:'My parents (read) ___ the newspaper every day.',accept:['read'],why:'A daily habit with "they", so we use the simple present: read.'},
+    {t:'It (be) ___ winter here now, and it is very cold.',accept:['is',"it's"],why:'A present situation, so we use the simple present of be: is.'}]},
+  fmf:{rules:[
+    {h:'Simple past',p:'Form: <b>verb-ed</b> or the irregular past. Negative: <b>didn\'t + verb</b>. Question: <b>Did + subject + verb?</b> Time words: yesterday, last night, last month, ago.',ex:'Q: Where <b>did</b> you <b>go</b> yesterday? A: We <b>visited</b> the museum.'},
+    {h:'Past progressive',p:'Form: <b>was / were + verb-ing</b>. Use it for an action that was <b>in progress</b> at a time in the past.',ex:'At 8 o\'clock I <b>was studying</b>.<br><b>Were</b> they <b>sleeping</b>? No, they <b>weren\'t</b>.'},
+    {h:'Past progressive + when + simple past',p:'A <b>longer</b> action (past progressive) is <b>interrupted</b> by a <b>shorter</b> one (simple past).',ex:'The family <b>was eating</b> lunch <b>when</b> a visitor <b>arrived</b>.'},
+    {h:'Note',p:'We don\'t usually use the progressive with <b>like, love, want, see, smell, taste, hear</b>.',ex:'✘ I was wanting a drink.<br>✔ I <b>wanted</b> a drink.'}],
+   q:[
+    ['___ you ___ the football match last night?','Did … watch','Were … watch','Simple past question: Did + subject + base verb.'],
+    ['The people ___ when the earthquake happened.','were sleeping','slept','The longer action in progress, so we use the past progressive.'],
+    ['Majid was looking at the trees when he ___ a parrot.','saw','was seeing','The short action that interrupts, so we use the simple past (and "see" is not used in the progressive).'],
+    {t:'The students (wait) ___ for the bus when it started to rain.',accept:['were waiting'],why:'Longer action in progress, so we use were + waiting.'},
+    ['My grandparents ___ to Athens in 1971.','travelled','were travelling','A finished action at a given time, so we use the simple past.'],
+    ['Fatima was going home when she ___ her friend Nawal.','saw','was seeing','The short action that interrupts, so we use the simple past.'],
+    ['At 9 p.m. yesterday, we ___ dinner.','were having','had','In progress at an exact past time, so we use the past progressive.'],
+    ['___ Saud grow up in Germany? No, he didn\'t.','Did','Was','Simple past question with a main verb, so we use Did.'],
+    ['I ___ a documentary about global warming last night.','watched','was watching','A complete action at a finished time, so we use the simple past.'],
+    ['Hans ___ to college when he saw Saud.','was walking','walked','The longer background action, so we use the past progressive.'],
+    {t:'Hans (not be) ___ born in Leipzig. He was born in Berlin.',accept:["wasn't",'was not'],why:'Negative simple past of be with he, so we use wasn\'t.'},
+    {t:'When the train (set) ___ off, people were crying goodbye.',accept:['set'],why:'The short action in simple past. "set" is irregular: set – set – set.'}]},
+  reading:{title:'Progress Towards the Future',words:[
+    ['transforming','changing something completely'],['hub','a centre where many things connect'],['vibrant','full of energy and activity'],
+    ['thriving','growing strongly and successfully'],['ambitious','having a strong wish to succeed'],['enterprises','businesses and companies'],
+    ['diversify','to make something more varied'],['transparent','open and honest, with nothing hidden']]}},
+
+ {n:2,title:'Careers',pages:'Grammar p. 22, Form, Meaning and Function p. 30, Reading p. 26',
+  grammar:{rules:[
+    {h:'Present perfect progressive',p:'Form: <b>have / has been + verb-ing</b>. Use it for an action that started in the past, is <b>still happening now</b> and will probably continue. Often with <b>for</b> and <b>since</b>.',ex:'Hanan <b>has been reading</b> for two hours.<br>How long <b>have</b> you <b>been playing</b> football?'},
+    {h:'Present perfect simple',p:'Use it to say <b>how much / how many times</b> something has been done up to now. The action may be finished.',ex:'She <b>has read</b> 30 pages.<br>He <b>has played</b> for three teams.'},
+    {h:'Good at / interested in + verb-ing',p:'To talk about abilities and interests, use <b>good at</b> or <b>interested in</b> + a gerund (verb-ing).',ex:'He\'s <b>good at using</b> computers.<br>They\'re <b>interested in working</b> outdoors.'}],
+   q:[
+    ['I ___ for a job for three months, and I still haven\'t found one.',"'ve been looking","'ve looked",'Started in the past and still going on, so we use the present perfect progressive.'],
+    ['How many pages of that book ___?','have you read','have you been reading','"How many" = an amount, so we use the present perfect simple.'],
+    ['My father ___ at many different jobs during his career.','has worked','has been working','Counting different jobs (how many), so we use the present perfect simple.'],
+    ['Faiz is good at ___ cakes.','baking','bake','good at + verb-ing.'],
+    {t:'How long have you (study) ___ English?',accept:['been studying'],why:'"How long" and he\'s still studying, so it\'s have been studying.'},
+    ['Adnan ___ books for years, but he hasn\'t received an award yet.','has been writing','has written','An activity that continues for years, so we use the present perfect progressive.'],
+    ['How many English teachers ___?','have you had','have you been having','"How many", so we use the present perfect simple (and "have" = own is not progressive).'],
+    ['It ___ for ten minutes. Everyone is wet.','has been raining','has rained','Started in the past, still happening now, with "for", so we use the present perfect progressive.'],
+    ['She\'s interested ___ becoming a photographer.','in','at','interested + in + verb-ing.'],
+    ['I\'m not very good at ___ in public.','speaking','speak','good at + verb-ing.'],
+    ['Saeed ___ for three different teams.','has played','has been playing','The number of teams (how many), so we use the present perfect simple.'],
+    {t:'Refah (work) ___ at a nursing home for two years. (present perfect progressive)',accept:['has been working',"'s been working"],why:'has + been + working.'}]},
+  fmf:{rules:[
+    {h:'Simple present and Wh- questions',p:'Use the simple present for things that are true in general or happen all the time. <b>What do you do?</b> means <b>What is your job?</b>',ex:'Q: Where <b>does</b> he <b>work</b>? A: He <b>works</b> in a hospital.'},
+    {h:'Prepositions of time',p:'<b>at</b> + a time (at 3 o\'clock, at night), <b>in</b> + part of the day (in the morning) and <b>on</b> + a day (on Thursday, on weekdays, on the weekend).',ex:'He works <b>at</b> night and plays football <b>on</b> the weekend.'},
+    {h:'Relative pronouns: who, that, which',p:'They add information about a noun. <b>who / that</b> for people; <b>that / which</b> for things and animals.',ex:'The woman <b>who</b> was talking to the clients was friendly.<br>The company <b>that</b> makes this phone is Korean.'},
+    {h:'Past progressive with while',p:'Use <b>while</b> for two actions that were happening <b>at the same time</b>.',ex:'I <b>was studying while</b> my brother <b>was watching</b> TV.'}],
+   q:[
+    ['Adnan is a bus driver. He works ___ night.','at','in','at + night.'],
+    ['The new driver ___ started work yesterday is very quiet.','who','which','A person, so we use who (or that).'],
+    ['The products ___ they launched this week are selling well.','that','who','Things, so we use that (or which).'],
+    ['What ___ your uncle do? He\'s a writer.','does','is','Simple present question with he/she: does + verb.'],
+    ['It was raining ___ Yahya was washing the car.','while','when','Two actions at the same time, so we use while.'],
+    ['Fahd likes to play tennis ___ his free time.','in','on','in + your free time.'],
+    ['The hospital is closed ___ Friday.','on','at','on + a day.'],
+    ['Isn\'t that the book ___ you were reading last week?','that','who','A thing, so we use that (or which).'],
+    ['What do you do? — ___',"I'm a salesperson.","I'm reading a book.",'"What do you do?" asks about your job.'],
+    ['Where ___ Omar and Ali work? In a hospital.','do','does','Plural subject (they), so we use do.'],
+    ["I'd like you to meet the person ___ organized the conference.",'who','which','A person, so we use who.'],
+    {t:'While she (talk) ___ with her sister, her mother was looking for her.',accept:['was talking'],why:'Two actions at the same time, so we use the past progressive: was talking.'}]},
+  reading:{title:'JobPool Has the Job for You',words:[
+    ['network','a group of people or offices that are connected'],['internship','a short period of work to get experience'],['fluent','able to speak a language easily and well'],
+    ['outgoing','friendly and happy to meet people'],['painstaking','very careful and needing a lot of effort'],['lodging','a place to stay and sleep'],
+    ['blueprint','a technical drawing of a building plan'],['cope with','to deal with something difficult']]}},
+
+ {n:3,title:'What Will Be, Will Be',pages:'Grammar p. 36, Form, Meaning and Function p. 44, Reading p. 40',
+  grammar:{rules:[
+    {h:'Future with will or be going to',p:'Both make <b>predictions</b>. Also use <b>will</b> for a decision you make <b>at the moment of speaking</b> (offers, promises).',ex:'Computers <b>will</b> do many jobs.<br>We have no milk. I<b>\'ll</b> get some.'},
+    {h:'Will versus be going to',p:'<b>be going to</b> = a plan already decided. <b>will</b> = less certain, often with <b>maybe</b> or <b>probably</b>.',ex:'I\'m <b>going to</b> spend a month in Abha.<br><b>Maybe</b> I\'<b>ll</b> go to Abha.'},
+    {h:'Future progressive',p:'Form: <b>will be + verb-ing</b> (or be going to be + verb-ing). Use it for an action <b>in progress</b> at a time in the future.',ex:'This time tomorrow, I<b>\'ll be swimming</b>.<br><b>Will</b> you <b>be working</b> on the weekend? Yes, I will.'}],
+   q:[
+    ['What are your plans for the holiday? I ___ visit my grandparents.',"'m going to","'ll",'A plan already made, so we use be going to.'],
+    ['The phone is ringing. I ___ answer it!',"'ll","'m going to",'A decision at the moment of speaking, so we use will.'],
+    ['This time tomorrow, we ___ on the plane.',"'ll be flying","'ll fly",'In progress at a future time, so we use the future progressive.'],
+    ['Maybe people ___ on other planets one day.','will live','are going to live','"Maybe" + uncertain prediction, so we use will.'],
+    {t:'Cars (not run) ___ on gasoline in the future. (use will)',accept:["won't run",'will not run'],why:'Negative prediction, so we use won\'t + verb.'},
+    ['Look at those dark clouds! It ___ rain.',"'s going to","'ll",'A prediction based on what you can see now, so we use be going to.'],
+    ['I promise I ___ tell anyone your secret.',"won't","'m not going to",'A promise, so we use will / won\'t.'],
+    ['___ you be working on the weekend? Yes, I will.','Will','Are','Future progressive question: Will + subject + be + verb-ing.'],
+    ['By the year 3000, people ___ to the age of 120.','will be living','are living','An ongoing situation at a future time, so we use the future progressive.'],
+    ['Do you think there will be enough food for everyone? — I ___.','think so','think yes','Short opinion answer: I think so / I don\'t think so.'],
+    {t:'A week from today, I (relax) ___ on the beach. (use will)',accept:["'ll be relaxing",'will be relaxing'],why:'In progress at a future time, so we use will be relaxing.'},
+    {t:'Robots (not control) ___ people\'s lives. (use be going to)',accept:["aren't going to control",'are not going to control',"'re not going to control"],why:'Negative of be going to, so we use aren\'t going to + verb.'}]},
+  fmf:{rules:[
+    {h:'Present progressive for the future',p:'Use the present progressive for <b>arrangements and scheduled events</b> in the future.',ex:'They<b>\'re flying</b> to Dubai tonight.<br>The new cars <b>are coming out</b> next year.'},
+    {h:'Making and responding to suggestions',p:'Suggest: <b>Let\'s … / How about + verb-ing? / Why don\'t we …?</b> Respond: <b>Great idea! / We can\'t. / Why not!</b>',ex:'<b>How about making</b> a time capsule? — Great idea!'},
+    {h:'Information questions',p:'Wh- questions with future forms. We often add <b>probably</b> or <b>maybe</b> with <b>will</b> to show we are not sure.',ex:'Where <b>will</b> you go? I\'ll <b>probably</b> go to Najran.'},
+    {h:'Tag questions',p:'Use them to check information. A <b>positive</b> sentence takes a <b>negative</b> tag, and a <b>negative</b> sentence takes a <b>positive</b> tag. Use the auxiliary + a pronoun.',ex:'You\'re from Riyadh, <b>aren\'t you</b>?<br>It doesn\'t rain in summer, <b>does it</b>?'}],
+   q:[
+    ['How about ___ the science museum tomorrow?','visiting','visit','How about + verb-ing.'],
+    ['You are from Riyadh, ___?',"aren't you",'are you','Positive sentence, so we use negative tag.'],
+    ['People won\'t live on Mars in 100 years, ___?','will they',"won't they",'Negative sentence, so we use positive tag.'],
+    ['It usually snows in winter, ___?',"doesn't it","isn't it",'Simple present (snows), so we use tag with does: doesn\'t it.'],
+    ['We ___ our exams next week. It\'s on the school calendar.','are taking','take','A scheduled arrangement, so we use the present progressive for the future.'],
+    ['Why don\'t we ___ a robot for the school project?','design','designing','Why don\'t we + base verb.'],
+    ['She isn\'t from Muscat, ___?','is she',"isn't she",'Negative sentence, so we use positive tag.'],
+    ['Global warming will melt the ice at the poles, ___?',"won't it",'will it','Positive sentence with will, so we use won\'t it.'],
+    ['When ___ Omar leaving for Riyadh? At 9 a.m.','is','does','Present progressive for the future, so we use is + leaving.'],
+    ['Let\'s look for the hidden treasure! — ___ We don\'t have a map.','We can\'t.','Great idea!','The reason (no map) shows a negative response.'],
+    {t:'They (fly) ___ to Dubai tonight. Their tickets are booked. (present progressive)',accept:["are flying","'re flying"],why:'An arrangement, so we use the present progressive: are flying.'},
+    {t:'Most people use their cars to get around the city, ___? (tag)',accept:["don't they",'do not they'],why:'Positive simple present with "people", so we use don\'t they.'}]},
+  reading:{title:'The Tulsa Time Capsule',words:[
+    ['gather','to come together in one place'],['witness','to see an event happen'],['bobby pin','a small hairpin'],
+    ['obsolete','no longer used; out of date'],['vault','a strong, safe room for keeping things'],['withstand','to resist or survive something strong'],
+    ['unearth','to dig something out of the ground'],['rust','the red-brown coating on old, wet metal']]}},
+
+ {n:'Exp.',title:'Expansion: Units 1–3',pages:'Reading p. 50',
+  reading:{title:'Eye Make-up in Ancient Egypt',words:[
+    ['immune system','the body\'s protection against disease'],['disinfectant','a chemical that kills bacteria'],['point out','to tell someone a fact they had not noticed'],
+    ['properties','the qualities that a substance has'],['effect','the change that something causes'],['molecule','the smallest unit of a substance that keeps its chemical nature'],
+    ['preventive','meant to stop something bad from happening'],['striking','unusual and very noticeable'],['concoct','to make something by mixing different things'],['cell','the smallest part of a living thing']]}},
+
+ {n:4,title:'The Art of Advertising',pages:'Grammar p. 56, Form, Meaning and Function p. 64, Reading p. 60',
+  grammar:{rules:[
+    {h:'The passive',p:'Use it to focus on <b>what was done</b>, not who did it. Form: <b>be + past participle</b>. Add <b>by</b> + the doer if needed.',ex:'Present: This car <b>is made</b> in Japan.<br>Past: The first car <b>was made by</b> Karl Benz.<br>Present perfect: Our products <b>have been used</b> worldwide.<br>Future: Cleaner engines <b>will be produced</b>.'},
+    {h:'Comparatives and superlatives',p:'Short adjectives: <b>-er than / the -est</b>. Long adjectives: <b>more … than / the most …</b>',ex:'It\'s <b>cleaner than</b> other models. It\'s <b>the cleanest</b> of all.<br><b>more expensive than</b><br><b>the most expensive</b>'},
+    {h:'as … as / not as … as',p:'<b>as + adjective + as</b> = the same. <b>not as … as</b> = not the same.',ex:'This bag is <b>as expensive as</b> a phone.<br>A fold-up bike is <b>not as bulky as</b> a normal bike.'},
+    {h:'look, smell, sound, taste + like + noun',p:'Use these verbs + <b>like</b> + a noun to compare.',ex:'The new car <b>looks like</b> a bug.<br>That <b>sounds like</b> a good idea.'}],
+   q:[
+    ['The first car ___ by Karl Benz in 1886.','was made','made','Past passive: was + past participle.'],
+    ['Cars ___ in many countries nowadays.','are produced','produce','Present passive: are + past participle.'],
+    ['This phone is ___ than my old one.','lighter','more light','Short adjective, so we use -er than.'],
+    ['It\'s ___ hotel in the city.','the most expensive','the expensivest','Long adjective, so we use the most + adjective.'],
+    ['This perfume ___ like roses.','smells','looks','For a fragrance, so we use smell like.'],
+    {t:'Perfumes (make) ___ from flowers. (passive, present)',accept:['are made'],why:'Present passive: are + made.'},
+    ['The suitcase ___ in the Netherlands.','was developed','developed','Past passive: was + past participle.'],
+    ['Our products ___ by travellers all over the world.','have been used','have used','Present perfect passive: have been + past participle.'],
+    ['In the future, a clean engine ___.','will be produced','will produce','Future passive: will be + past participle.'],
+    ['The fold-up bicycle is not ___ a regular bicycle.','as bulky as','bulky than','not as + adjective + as.'],
+    ['This is ___ car of all.','the cleanest','the most clean','Short adjective, so we use the -est.'],
+    ['You ___ like a businessman with that new haircut.','look','sound','About appearance, so we use look like.'],
+    ['That ___ like a good idea!','sounds','tastes','About something you hear, so we use sound like.'],
+    {t:'Chanel No. 5 (launch) ___ in 1923. (passive, past)',accept:['was launched'],why:'Past passive: was + launched.'}]},
+  fmf:{rules:[
+    {h:'Demonstrative pronouns',p:'<b>this / these</b> for things near you; <b>that / those</b> for things far away. this/that = singular, these/those = plural.',ex:'What\'s <b>this</b>? It\'s a pencil.<br>What are <b>those</b>? They\'re keys.'},
+    {h:'Imperatives and a / an',p:'Use the imperative (base verb) for commands, instructions and advice, as in ads. Use <b>a</b> before a consonant sound and <b>an</b> before a vowel sound.',ex:'<b>Buy</b> these! <b>Clean</b> your teeth with Sparkle!<br><b>a</b> car · <b>an</b> ad'},
+    {h:'Possessive adjectives and pronouns, whose',p:'Adjective + noun: <b>my, your, his, her, our, their</b> phone. Pronoun alone: <b>mine, yours, his, hers, ours, theirs</b>. Ask with <b>Whose</b>.',ex:'<b>Whose</b> card is this? It\'s <b>mine</b>. It belongs to me.'},
+    {h:'one / ones, too / enough',p:'<b>one</b> replaces a singular noun, <b>ones</b> a plural noun. <b>too</b> + adjective = more than you want; adjective + <b>enough</b> = as much as you need.',ex:'Which boots? The leather <b>ones</b>.<br>This jacket is <b>too small</b>. It isn\'t <b>big enough</b>.'}],
+   q:[
+    ['Which socks are ___? The black ones.','yours','your','No noun after it, so we use possessive pronoun.'],
+    ['___ backpack is this?','Whose','Who','Asking about the owner, so we use whose.'],
+    ['Which coat do you like? The green ___.','one','ones','Coat is singular, so we use one.'],
+    ['This hat is ___ small for me.','too','enough','More than you want, so we use too + adjective.'],
+    ['I want ___ orange juice, please.','an','a','"orange" starts with a vowel sound, so we use an.'],
+    ['What are ___ over there? They\'re keys.','those','this','Plural and far away, so we use those.'],
+    ['Is this ___ hat?','your','yours','A noun follows (hat), so we use possessive adjective.'],
+    ['The red socks aren\'t ___. They\'re Ali\'s.','mine','my','No noun after it, so we use possessive pronoun.'],
+    ['The jacket is not big ___ for me.','enough','too','adjective + enough.'],
+    ['Which boots do you prefer? The leather ___.','ones','one','Boots are plural, so we use ones.'],
+    ['___ your teeth with Sparkle for the brightest smile!','Clean','You clean','An advert uses the imperative: base verb.'],
+    {t:'Whose shopping bags are these? They\'re (she) ___.',accept:['hers'],why:'Possessive pronoun for she, so we use hers.'}]},
+  reading:{title:'The World of Plastic',words:[
+    ['inconceivable','impossible to imagine'],['impractical','not convenient or useful in real life'],['limited','kept within a fixed amount'],
+    ['status symbol','something that shows high social position'],['cash in on','to make money from a situation'],['franchise','a branch of a company run under its name'],
+    ['revolutionize','to change something completely']]}},
+
+ {n:5,title:'Did You Hurt Yourself?',pages:'Grammar p. 70',
+  grammar:{rules:[
+    {h:'Reflexive pronouns',p:'Use them when the <b>subject and object are the same person</b>: myself, yourself, himself, herself, itself, ourselves, yourselves, themselves. Also to say you did something <b>without help</b>.',ex:'He looked at <b>himself</b> in the mirror.<br>I fixed the hair dryer <b>myself</b>.'},
+    {h:'Because versus so',p:'<b>because</b> gives the <b>reason</b> (why). <b>so</b> gives the <b>result</b>.',ex:'Accidents happen <b>because</b> people don\'t pay attention.<br>He didn\'t turn off the electricity, <b>so</b> he got a shock.'},
+    {h:'So and neither',p:'To agree: <b>So + auxiliary + I</b> with a positive sentence; <b>Neither + auxiliary + I</b> with a negative sentence. Use the same auxiliary (am, do, did, have).',ex:'I\'m a careful driver. — <b>So am I</b>.<br>I didn\'t slip. — <b>Neither did I</b>.'}],
+   q:[
+    ['Sarah cut ___ while she was peeling potatoes.','herself','himself','Sarah, so we use herself.'],
+    ['The floor was wet, ___ Ahmed slipped and fell.','so','because','A result, so we use so.'],
+    ['I put my hand under cold water ___ I burned myself.','because','so','A reason, so we use because.'],
+    ["I've never had an accident. — ___",'Neither have I.','So have I.','Negative sentence (never) with have, so we use Neither have I.'],
+    ['I spent the evening watching TV. — ___','So did I.','So do I.','Past simple (spent), so we use did.'],
+    {t:'We saw (reflexive) ___ on TV last night.',accept:['ourselves'],why:'We, so we use ourselves.'},
+    ['My grandfather slipped on a rug and hurt ___.','himself','herself','grandfather, so we use himself.'],
+    ['The people injured ___ while they were escaping.','themselves','theirselves','they, so we use themselves (theirselves is not a word).'],
+    ['The instructions say: "Do it ___."','yourself','yourselves','Talking to one person, so we use yourself.'],
+    ['Abdullah fell off his bike ___ he was riding too fast.','because','so','A reason, so we use because.'],
+    ['I didn\'t want to wake up late, ___ I used two alarm clocks.','so','because','A result, so we use so.'],
+    ["I'm a careful driver. — ___",'So am I.','So do I.','Positive sentence with am, so we use So am I.'],
+    ["I don't want to eat a lot of sugar. — ___",'Neither do I.','So do I.','Negative simple present, so we use Neither do I.'],
+    {t:'I once broke my arm. — So (auxiliary) ___ I.',accept:['did'],why:'Past simple (broke), so we use So did I.'}]}}
+];
+
+/* UNIT ARTS (inline SVG per unit) */
+const ART={
+1:`<svg width="150" height="130" viewBox="0 0 150 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect x="8" y="65" width="20" height="58" rx="2" fill="rgba(255,255,255,0.22)"/>
+<rect x="34" y="45" width="26" height="78" rx="2" fill="rgba(255,255,255,0.28)"/>
+<rect x="66" y="26" width="18" height="97" rx="2" fill="rgba(255,255,255,0.32)"/>
+<rect x="90" y="50" width="24" height="73" rx="2" fill="rgba(255,255,255,0.22)"/>
+<rect x="120" y="60" width="18" height="63" rx="2" fill="rgba(255,255,255,0.18)"/>
+<rect x="12" y="75" width="6" height="6" rx="1" fill="rgba(79,195,247,0.6)"/>
+<rect x="38" y="55" width="6" height="6" rx="1" fill="rgba(79,195,247,0.6)"/>
+<rect x="38" y="68" width="6" height="6" rx="1" fill="rgba(79,195,247,0.4)"/>
+<rect x="70" y="36" width="5" height="5" rx="1" fill="rgba(79,195,247,0.6)"/>
+<rect x="70" y="48" width="5" height="5" rx="1" fill="rgba(79,195,247,0.5)"/>
+<g transform="translate(108,4) rotate(15)">
+<ellipse cx="10" cy="20" rx="8" ry="16" fill="rgba(255,255,255,0.45)"/>
+<polygon points="10,2 2,20 18,20" fill="rgba(79,195,247,0.8)"/>
+<ellipse cx="10" cy="38" rx="5" ry="4" fill="rgba(255,180,0,0.65)"/>
+</g>
+<circle cx="18" cy="14" r="2" fill="rgba(255,255,255,0.7)"/>
+<circle cx="46" cy="8" r="1.5" fill="rgba(255,255,255,0.5)"/>
+<circle cx="88" cy="12" r="2" fill="rgba(79,195,247,0.8)"/>
+</svg>`,
+2:`<svg width="150" height="130" viewBox="0 0 150 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect x="28" y="52" width="94" height="66" rx="8" fill="rgba(255,255,255,0.28)" stroke="rgba(255,255,255,0.45)" stroke-width="2"/>
+<rect x="52" y="42" width="46" height="18" rx="6" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2"/>
+<line x1="28" y1="76" x2="122" y2="76" stroke="rgba(255,255,255,0.35)" stroke-width="1.5"/>
+<rect x="65" y="70" width="20" height="12" rx="3" fill="rgba(255,255,255,0.4)"/>
+<circle cx="118" cy="28" r="15" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="2.5"/>
+<circle cx="118" cy="28" r="6" fill="rgba(255,255,255,0.3)"/>
+<rect x="115" y="10" width="6" height="8" rx="2" fill="rgba(255,255,255,0.4)"/>
+<rect x="115" y="40" width="6" height="8" rx="2" fill="rgba(255,255,255,0.4)"/>
+<rect x="99" y="25" width="8" height="6" rx="2" fill="rgba(255,255,255,0.4)"/>
+<rect x="131" y="25" width="8" height="6" rx="2" fill="rgba(255,255,255,0.4)"/>
+<circle cx="35" cy="30" r="10" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="2"/>
+<circle cx="35" cy="30" r="4" fill="rgba(255,255,255,0.2)"/>
+<rect x="33" y="17" width="4" height="6" rx="1" fill="rgba(255,255,255,0.3)"/>
+<rect x="33" y="37" width="4" height="6" rx="1" fill="rgba(255,255,255,0.3)"/>
+<rect x="22" y="28" width="6" height="4" rx="1" fill="rgba(255,255,255,0.3)"/>
+<rect x="43" y="28" width="6" height="4" rx="1" fill="rgba(255,255,255,0.3)"/>
+</svg>`,
+3:`<svg width="150" height="130" viewBox="0 0 150 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+<circle cx="75" cy="78" r="42" fill="rgba(255,255,255,0.14)" stroke="rgba(255,255,255,0.3)" stroke-width="2"/>
+<ellipse cx="75" cy="78" rx="64" ry="17" fill="none" stroke="rgba(255,255,255,0.38)" stroke-width="2"/>
+<path d="M46 78 Q56 64 75 67 Q94 64 104 78" stroke="rgba(255,255,255,0.28)" stroke-width="1.5" fill="none"/>
+<circle cx="128" cy="22" r="13" fill="rgba(255,255,255,0.18)" stroke="rgba(255,255,255,0.4)" stroke-width="1.5"/>
+<circle cx="13" cy="18" r="2" fill="rgba(255,255,255,0.8)"/>
+<circle cx="28" cy="8" r="1.5" fill="rgba(255,255,255,0.6)"/>
+<circle cx="136" cy="58" r="2" fill="rgba(255,255,255,0.7)"/>
+<circle cx="18" cy="108" r="1.5" fill="rgba(255,255,255,0.5)"/>
+<circle cx="142" cy="108" r="2" fill="rgba(255,255,255,0.6)"/>
+<text x="6" y="42" font-size="12" fill="rgba(255,255,255,0.6)">✦</text>
+<text x="122" y="102" font-size="10" fill="rgba(255,255,255,0.4)">✦</text>
+</svg>`,
+'Exp.':`<svg width="150" height="130" viewBox="0 0 150 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+<ellipse cx="75" cy="68" rx="58" ry="28" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="2.5"/>
+<circle cx="75" cy="68" r="17" fill="rgba(255,255,255,0.22)" stroke="rgba(255,255,255,0.5)" stroke-width="2"/>
+<circle cx="75" cy="68" r="7" fill="rgba(255,255,255,0.4)"/>
+<circle cx="79" cy="64" r="3" fill="rgba(255,255,255,0.7)"/>
+<line x1="75" y1="40" x2="75" y2="30" stroke="rgba(255,255,255,0.4)" stroke-width="1.5"/>
+<line x1="62" y1="44" x2="57" y2="35" stroke="rgba(255,255,255,0.4)" stroke-width="1.5"/>
+<line x1="88" y1="44" x2="93" y2="35" stroke="rgba(255,255,255,0.4)" stroke-width="1.5"/>
+<line x1="52" y1="56" x2="44" y2="50" stroke="rgba(255,255,255,0.3)" stroke-width="1.5"/>
+<line x1="98" y1="56" x2="106" y2="50" stroke="rgba(255,255,255,0.3)" stroke-width="1.5"/>
+<path d="M15 68 Q38 54 75 68 Q112 82 135 68" stroke="rgba(255,255,255,0.32)" stroke-width="2" fill="none"/>
+<text x="8" y="28" font-size="14" fill="rgba(255,220,0,0.75)">✦</text>
+<text x="128" y="33" font-size="10" fill="rgba(255,220,0,0.5)">✦</text>
+<text x="66" y="124" font-size="12" fill="rgba(255,220,0,0.4)">✦</text>
+</svg>`,
+4:`<svg width="150" height="130" viewBox="0 0 150 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M18 52 L76 33 L76 97 L18 76 Z" fill="rgba(255,255,255,0.28)" stroke="rgba(255,255,255,0.45)" stroke-width="2"/>
+<rect x="6" y="52" width="14" height="26" rx="4" fill="rgba(255,255,255,0.33)" stroke="rgba(255,255,255,0.4)" stroke-width="1.5"/>
+<path d="M76 33 Q124 28 134 63 Q124 98 76 97 Z" fill="rgba(255,255,255,0.18)" stroke="rgba(255,255,255,0.4)" stroke-width="2"/>
+<path d="M142 48 Q152 63 142 78" stroke="rgba(255,255,255,0.5)" stroke-width="2" fill="none"/>
+<path d="M146 40 Q158 63 146 86" stroke="rgba(255,255,255,0.3)" stroke-width="1.5" fill="none"/>
+<text x="28" y="23" font-size="14" fill="rgba(255,220,0,0.75)">✦</text>
+<text x="96" y="18" font-size="10" fill="rgba(255,255,255,0.5)">★</text>
+<circle cx="106" cy="114" r="6" fill="rgba(255,255,255,0.18)"/>
+<circle cx="124" cy="106" r="4" fill="rgba(255,255,255,0.14)"/>
+</svg>`,
+5:`<svg width="150" height="130" viewBox="0 0 150 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect x="52" y="28" width="46" height="76" rx="10" fill="rgba(255,255,255,0.14)" stroke="rgba(255,255,255,0.4)" stroke-width="2"/>
+<rect x="36" y="45" width="78" height="42" rx="10" fill="rgba(255,255,255,0.14)" stroke="rgba(255,255,255,0.4)" stroke-width="2"/>
+<rect x="64" y="43" width="22" height="46" rx="4" fill="rgba(255,255,255,0.3)"/>
+<rect x="48" y="59" width="54" height="16" rx="4" fill="rgba(255,255,255,0.3)"/>
+<path d="M116 23 C116 18 111 14 106 18 C101 14 96 18 96 23 C96 30 106 38 106 38 C106 38 116 30 116 23Z" fill="rgba(255,255,255,0.4)"/>
+<circle cx="18" cy="38" r="5" fill="rgba(255,255,255,0.2)"/>
+<circle cx="136" cy="98" r="7" fill="rgba(255,255,255,0.14)"/>
+<circle cx="28" cy="108" r="4" fill="rgba(255,255,255,0.2)"/>
+</svg>`
+};
+
+const unitCls=n=>typeof n==='number'?'u'+n:'uExp';
+const $=id=>document.getElementById(id);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const PER=8;const QS=[];
+const label=u=>typeof u.n==='number'?'Unit '+u.n:'Expansion';
+
+function qCard(q,n){
+  const i=QS.push(q)-1;
+  const badge=`<div class="n">${n}</div>`;
+  if(Array.isArray(q)){
+    const opts=shuffle(q.slice(1,-1));
+    return `<div class="q" data-i="${i}">${badge}<div class="t">${q[0]}</div><div class="opts">${opts.map(o=>`<button class="opt" data-ok="${o===q[1]?1:0}">${o}</button>`).join('')}</div><div class="ans"><b>ANSWER:</b> ${q[1]}. ${q.at(-1)}</div></div>`;
+  }
+  return `<div class="q" data-i="${i}">${badge}<div class="t">${q.t}</div><div class="type"><input aria-label="Your answer" autocomplete="off"><button class="chk">Check</button></div><div class="ans"><b>ANSWER:</b> ${q.accept[0]}. ${q.why}</div></div>`;
+}
+
+const rulesHtml=rs=>`<div class="rules-grid">${rs.map(r=>`<div class="rule"><h4>${r.h}</h4><p>${r.p}</p>${r.ex?`<div class="ex">${r.ex}</div>`:''}</div>`).join('')}</div>`;
+
+function game(r){
+  const ws=r.words,order=shuffle(ws.map((_,i)=>i));
+  return `<div class="game"><p class="how">💡 Choose a word on the left, then click its meaning on the right.</p><div class="cols"><div>${ws.map((w,i)=>`<button class="mi" data-w="${i}">${w[0]}</button>`).join('')}</div><div>${order.map(i=>`<button class="mi" data-m="${i}">${ws[i][1]}</button>`).join('')}</div></div><div class="gfoot"><span class="gs">0 / ${ws.length} matched</span><button class="gshow">Show answers</button></div></div>`;
+}
+
+function build(){
+  QS.length=0;
+  $('toc').innerHTML=UNITS.map((u,k)=>`<a href="#u${k}">${label(u)}</a>`).join('');
+  $('units').innerHTML=UNITS.map((u,k)=>{
+    const cls=unitCls(u.n);
+    const art=ART[u.n]||'';
+    let html=`<section class="unit ${cls}" id="u${k}">
+      <div class="unit-banner">
+        <div class="unit-banner-text">
+          <div class="unit-label">${label(u)}</div>
+          <h2 class="unit-title">${u.title}</h2>
+          <div class="unit-pages">${u.pages}</div>
+        </div>
+        <div class="unit-banner-art">${art}</div>
+      </div>`;
+    let n=0;
+    const draw=qs=>shuffle(qs).slice(0,PER).map(q=>qCard(q,++n)).join('');
+    if(u.grammar)html+=`<div class="sec"><div class="sec-header"><div class="sec-icon"><svg viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></div><div class="sec-title">Grammar<small>Rules &amp; Practice</small></div></div>${rulesHtml(u.grammar.rules)}<div class="kick">Practice Questions</div>${draw(u.grammar.q)}</div>`;
+    if(u.fmf)html+=`<div class="sec"><div class="sec-header"><div class="sec-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/></svg></div><div class="sec-title">Form, Meaning and Function<small>Practice</small></div></div>${rulesHtml(u.fmf.rules)}<div class="kick">Practice Questions</div>${draw(u.fmf.q)}</div>`;
+    if(u.reading)html+=`<div class="sec"><div class="sec-header"><div class="sec-icon"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div><div class="sec-title">Reading Words<small>${u.reading.title}</small></div></div>${game(u.reading)}</div>`;
+    return html+'</section>';
+  }).join('');
+  score();
+}
+
+const norm=s=>s.toLowerCase().replace(/['`]/g,"'").replace(/\s+/g,' ').trim();
+function mark(qEl,picked){
+  if(qEl.classList.contains('done'))return;
+  const q=QS[qEl.dataset.i];qEl.classList.add('done');
+  if(Array.isArray(q)){
+    qEl.querySelectorAll('.opt').forEach(b=>{b.disabled=true;if(b.dataset.ok==='1')b.classList.add('ok')});
+    if(picked&&picked.dataset.ok!=='1')picked.classList.add('bad');
+    qEl.dataset.right=picked&&picked.dataset.ok==='1'?1:0;
+    qEl.dataset.your=picked?picked.textContent:'';
+  }else{
+    const inp=qEl.querySelector('input'),right=q.accept.map(norm).includes(norm(inp.value));
+    qEl.dataset.your=inp.value.trim();
+    inp.disabled=true;qEl.querySelector('.chk').disabled=true;inp.classList.add(right?'ok':'bad');
+    qEl.dataset.right=right?1:0;
+  }
+  score();
+}
+
+function gScore(g){const n=g.querySelectorAll('[data-w]').length,m=g.querySelectorAll('[data-w].ok').length;g.querySelector('.gs').textContent=m===n?`All ${n} done! 🎉`:`${m} / ${n} matched`}
+function pick(b){
+  const g=b.closest('.game');
+  if(b.dataset.w!==undefined){g.querySelectorAll('.sel').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');return}
+  const w=g.querySelector('[data-w].sel');if(!w)return;
+  w.classList.remove('sel');
+  if(w.dataset.w===b.dataset.m){[w,b].forEach(x=>{x.classList.add('ok');x.disabled=true});gScore(g);score()}
+  else[w,b].forEach(x=>{x.classList.add('bad');setTimeout(()=>x.classList.remove('bad'),500)})
+}
+function showGame(g){g.querySelectorAll('[data-w]').forEach(w=>{const m=g.querySelector(`[data-m="${w.dataset.w}"]`);[w,m].forEach(x=>{x.classList.add('ok');x.disabled=true})});gScore(g);score()}
+
+function score(){
+  const done=document.querySelectorAll('.q.done'),right=[...done].filter(q=>q.dataset.right==='1').length;
+  const words=document.querySelectorAll('[data-w]').length,matched=document.querySelectorAll('[data-w].ok').length;
+  $('score').textContent=`✅ ${right} right · ${done.length}/${QS.length} answered · 📝 ${matched}/${words} words`;
+  if(done.length===QS.length&&!resultShown){resultShown=true;setTimeout(showResult,600)}
+}
+
+let resultShown=false;
+const grade=p=>p>=90?['A','Excellent! 🌟']:p>=80?['B','Very good! 👍']:p>=70?['C','Good! 😊']:p>=60?['D','Pass 📚']:['F','Keep practising 💪'];
+function showResult(){
+  const qs=[...document.querySelectorAll('.q')],right=qs.filter(q=>q.dataset.right==='1').length,p=Math.round(right/qs.length*100),[g,msg]=grade(p);
+  const row=q=>{
+    const d=QS[q.dataset.i],ok=q.dataset.right==='1',ans=Array.isArray(d)?d[1]:d.accept[0];
+    return `<li class="${ok?'r-ok':'r-bad'}"><div class="r-q">${Array.isArray(d)?d[0]:d.t}</div><div class="r-a">${ok?'✔':'✘'} Your answer: <b>${q.dataset.your?esc(q.dataset.your):'—'}</b>${ok?'':`, correct: <b>${ans}</b>`}</div></li>`;
+  };
+  $('result').innerHTML=`<div class="r-card" role="dialog" aria-modal="true" aria-label="Your result"><div class="r-top"><div class="r-grade">${g}</div><div><div class="r-score">${right} / ${qs.length}</div><div class="r-msg">${p}% · ${msg}</div></div></div>
+    <div class="r-btns"><button class="main" id="rNew">New test</button><button id="rClose">Back to lesson</button></div>
+    <h3>Check your answers</h3><ol class="r-list">${qs.filter(q=>q.dataset.right!=='1').concat(qs.filter(q=>q.dataset.right==='1')).map(row).join('')}</ol></div>`;
+  $('result').hidden=false;document.body.style.overflow='hidden';
+  $('rNew').onclick=newTest;$('rClose').onclick=closeResult;$('rNew').focus();
+}
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function closeResult(){$('result').hidden=true;document.body.style.overflow=''}
+function newTest(){closeResult();resultShown=false;build();scrollTo({top:0})}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('result').hidden)closeResult()});
+document.addEventListener('click',e=>{
+  const b=e.target.closest('.opt,.chk,.mi,.gshow');if(!b||b.disabled)return;
+  if(b.classList.contains('mi'))return pick(b);
+  if(b.classList.contains('gshow'))return showGame(b.closest('.game'));
+  mark(b.closest('.q'),b.classList.contains('opt')?b:null);
+});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('.type input'))mark(e.target.closest('.q'))});
+$('reveal').onclick=()=>{document.querySelectorAll('.q:not(.done)').forEach(q=>mark(q,null));document.querySelectorAll('.game').forEach(showGame)};
+$('again').onclick=newTest;
+
+const root=document.documentElement,st=(k,v)=>{try{return v===undefined?localStorage.getItem(k):localStorage.setItem(k,v)}catch(e){return null}};
+const setTheme=t=>{root.dataset.theme=t;st('mg-theme',t)};
+setTheme(st('mg-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
+$('theme').onclick=()=>setTheme(root.dataset.theme==='dark'?'light':'dark');
+build();
+</script>
+</body>
+</html>
