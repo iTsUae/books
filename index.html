@@ -3,262 +3,248 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>English 1 — Grammar &amp; Words Magazine</title>
+<title>English 1 Magazine: Grammar and Words</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Lato:wght@300;400;700;900&family=Oswald:wght@400;600&display=swap">
 <style>
+/* An editorial, print-magazine look: paper, black type, thin rules, one red accent */
 :root{
-  --bg:#F5F2ED;--card:#FFFEF9;--ink:#1A1A1A;--muted:#6B6560;--line:rgba(26,26,26,.12);
-  --cobalt:#1F3FB0;--soft:rgba(31,63,176,.07);--ok:#2E7D4F;--okbg:rgba(46,125,79,.1);
-  --bad:#B3261E;--badbg:rgba(179,38,30,.08);
+  --bg:#F5F0E6;--card:#FBF8F1;--ink:#171513;--muted:#6E655B;--line:rgba(23,21,19,.16);--rule:#171513;
+  --cobalt:#C2361F;--soft:rgba(194,54,31,.07);--ok:#2C6E49;--okbg:rgba(44,110,73,.09);--bad:#B3261E;--badbg:rgba(179,38,30,.08);
   --serif:'Playfair Display',Georgia,serif;--sans:'Lato',system-ui,sans-serif;--caps:'Oswald',system-ui,sans-serif;
 }
 :root[data-theme=dark]{
-  --bg:#141210;--card:#1E1C18;--ink:#F0EDE7;--muted:#9A958D;--line:rgba(240,237,231,.12);
-  --cobalt:#90CAF9;--soft:rgba(144,202,249,.1);--ok:#81C995;--okbg:rgba(129,201,149,.1);
-  --bad:#F28B82;--badbg:rgba(242,139,130,.08);
+  --bg:#12110F;--card:#1B1916;--ink:#EEE7DA;--muted:#A0978A;--line:rgba(238,231,218,.15);--rule:#EEE7DA;
+  --cobalt:#EE6A4D;--soft:rgba(238,106,77,.09);--ok:#7CC69A;--okbg:rgba(124,198,154,.1);--bad:#F28B82;--badbg:rgba(242,139,130,.08);
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;transition:background .3s,color .3s}
 button,input{font:inherit;color:inherit}
+img{display:block}
 
-/* HERO */
-.hero{position:relative;background:linear-gradient(135deg,#0D1B4B 0%,#1a3a7a 45%,#0a2855 70%,#061840 100%);color:#fff;overflow:hidden;padding:0 0 48px}
-.hero-geo{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.12}
-.hero-top-bar{display:flex;justify-content:space-between;align-items:center;padding:16px 32px;border-bottom:1px solid rgba(255,255,255,.12);font-family:var(--caps);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.65)}
-.hero-logo{font-size:13px;color:#fff;letter-spacing:.22em}
-.theme{width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:none;cursor:pointer;display:grid;place-items:center;color:#fff;transition:border-color .2s}
-.theme:hover{border-color:rgba(255,255,255,.8)}
+/* COVER */
+.cover{position:relative;min-height:min(92vh,860px);color:#fff;display:flex;flex-direction:column;background:#111 var(--cover) center/cover no-repeat;overflow:hidden}
+.cover::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,.05) 38%,rgba(0,0,0,.15) 60%,rgba(0,0,0,.82) 100%)}
+.cover>*{position:relative;z-index:1}
+.cover-top{display:flex;justify-content:space-between;align-items:center;padding:18px 36px;font-family:var(--caps);font-size:12px;letter-spacing:.24em;text-transform:uppercase}
+.masthead{text-align:center;padding:0 24px;border-top:1px solid rgba(255,255,255,.55);border-bottom:1px solid rgba(255,255,255,.55);margin:0 36px}
+.masthead h1{font-family:var(--serif);font-weight:900;font-size:clamp(64px,13vw,170px);line-height:.95;letter-spacing:-.035em;padding:8px 0 4px}
+.masthead p{font-family:var(--caps);font-size:12px;letter-spacing:.34em;text-transform:uppercase;padding:0 0 12px;color:rgba(255,255,255,.85)}
+.cover-lines{margin-top:auto;display:grid;grid-template-columns:1.3fr 1fr;gap:28px;align-items:end;padding:36px}
+.cover-head{font-family:var(--serif);font-size:clamp(34px,5.2vw,64px);line-height:1;font-weight:700;letter-spacing:-.02em}
+.cover-head em{color:#FF8A6B;font-style:italic}
+.cover-sub{font-family:var(--serif);font-style:italic;font-size:clamp(16px,1.8vw,20px);line-height:1.45;margin-top:14px;max-width:34ch;color:rgba(255,255,255,.9)}
+.cover-list{list-style:none;border-left:2px solid #FF8A6B;padding-left:18px}
+.cover-list li{font-family:var(--caps);font-size:13px;letter-spacing:.12em;text-transform:uppercase;padding:5px 0;color:rgba(255,255,255,.92)}
+.cover-list b{color:#FF8A6B;font-weight:600;margin-right:10px}
+.cover-credit{position:absolute;right:12px;bottom:8px;font-size:10px;color:rgba(255,255,255,.65)}
+.theme{width:36px;height:36px;border-radius:50%;border:1px solid currentColor;background:none;cursor:pointer;display:grid;place-items:center;color:inherit;opacity:.85}
+.theme:hover{opacity:1}
 .theme svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round}
 .theme .sun,[data-theme=dark] .theme .moon{display:none}
 [data-theme=dark] .theme .sun{display:block}
-.hero-body{position:relative;z-index:2;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;max-width:1100px;margin:0 auto;padding:52px 32px 20px}
-.hero-eyebrow{font-family:var(--caps);font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:#4FC3F7;margin-bottom:16px;display:flex;align-items:center;gap:10px}
-.hero-eyebrow::before{content:'';display:block;width:32px;height:2px;background:#4FC3F7}
-.hero-title{font-family:var(--serif);font-size:clamp(56px,10vw,106px);line-height:.92;font-weight:900;letter-spacing:-.03em;color:#fff}
-.hero-title em{font-style:italic;color:#4FC3F7}
-.hero-subtitle{font-family:var(--serif);font-size:clamp(16px,2.5vw,22px);font-weight:400;color:rgba(255,255,255,.7);margin-top:20px;line-height:1.45;max-width:500px}
-.hero-meta{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
-.hero-pill{background:rgba(79,195,247,.15);border:1px solid rgba(79,195,247,.4);border-radius:99px;padding:7px 16px;font-family:var(--caps);font-size:12px;letter-spacing:.1em;color:#4FC3F7}
 
-/* TOC */
-.toc-strip{background:#fff;border-top:4px solid #4FC3F7;padding:0 32px;display:flex;gap:0;overflow-x:auto;scrollbar-width:none}
-.toc-strip::-webkit-scrollbar{display:none}
-.toc-strip a{display:block;padding:15px 20px;font-family:var(--caps);font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:#333;text-decoration:none;border-bottom:3px solid transparent;white-space:nowrap;transition:color .2s,border-color .2s}
-.toc-strip a:hover{color:#1F3FB0;border-bottom-color:#1F3FB0}
-[data-theme=dark] .toc-strip{background:#1E1C18}
-[data-theme=dark] .toc-strip a{color:var(--muted)}
-[data-theme=dark] .toc-strip a:hover{color:var(--cobalt)}
+/* CONTENTS */
+.contents{max-width:1100px;margin:0 auto;padding:56px 24px 8px}
+.contents h2{font-family:var(--caps);font-size:13px;letter-spacing:.3em;text-transform:uppercase;color:var(--cobalt);border-bottom:2px solid var(--rule);padding-bottom:10px;margin-bottom:6px}
+.toc-strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:22px 18px;padding-top:18px}
+.toc-strip a{color:inherit;text-decoration:none;display:block}
+.toc-strip img{width:100%;aspect-ratio:4/3;object-fit:cover;filter:grayscale(.25);transition:filter .3s}
+.toc-strip a:hover img{filter:none}
+.toc-strip .tn{font-family:var(--serif);font-size:30px;font-weight:900;color:var(--cobalt);line-height:1;margin-top:10px}
+.toc-strip .tt{font-family:var(--serif);font-size:17px;line-height:1.2;margin-top:4px}
+.toc-strip a:hover .tt{text-decoration:underline;text-underline-offset:3px}
 
-/* WRAP */
-.wrap{max-width:1100px;margin:0 auto;padding:0 24px 100px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 24px 120px}
 
-/* UNIT */
-.unit{margin-top:68px}
-.unit-banner{position:relative;overflow:hidden;border-radius:18px;padding:40px 44px;display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:190px}
-.unit-label{font-family:var(--caps);font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:rgba(255,255,255,.8);margin-bottom:10px}
-.unit-title{font-family:var(--serif);font-size:clamp(34px,5vw,56px);font-weight:700;line-height:1.05;letter-spacing:-.02em;color:#fff}
-.unit-pages{font-family:var(--sans);font-size:13px;color:rgba(255,255,255,.6);margin-top:10px}
-.unit-banner-art{flex:none}
-.u1 .unit-banner{background:linear-gradient(135deg,#1A237E,#3949AB)}
-.u2 .unit-banner{background:linear-gradient(135deg,#1B5E20,#2E7D32)}
-.u3 .unit-banner{background:linear-gradient(135deg,#4A148C,#7B1FA2)}
-.uExp .unit-banner{background:linear-gradient(135deg,#BF360C,#E64A19)}
-.u4 .unit-banner{background:linear-gradient(135deg,#E65100,#F57C00)}
-.u5 .unit-banner{background:linear-gradient(135deg,#B71C1C,#C62828)}
+/* UNIT OPENER: photo on one side, title on the other */
+.unit{margin-top:84px;border-top:2px solid var(--rule);padding-top:22px}
+.unit .unit-banner{position:relative;display:grid;grid-template-columns:1.15fr 1fr;gap:36px;align-items:end}
+.unit .unit-banner::before{content:'';display:block;aspect-ratio:4/3;background:#222 var(--img) center/cover no-repeat}
+.unit-banner-text{padding-bottom:4px}
+.unit-label{font-family:var(--caps);font-size:13px;letter-spacing:.3em;text-transform:uppercase;color:var(--cobalt)}
+.unit-title{font-family:var(--serif);font-size:clamp(40px,5.5vw,72px);font-weight:900;line-height:.98;letter-spacing:-.03em;margin-top:10px}
+.unit-deck{font-family:var(--serif);font-style:italic;font-size:clamp(18px,2vw,22px);line-height:1.45;color:var(--muted);margin-top:16px;max-width:30ch}
+.unit-pages{font-family:var(--caps);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-top:20px;padding-top:12px;border-top:1px solid var(--line)}
+.unit-credit{position:absolute;left:0;top:calc(100% + 6px);font-size:10px;color:var(--muted)}
 
-/* SEC */
-.sec{margin-top:36px}
-.sec-header{display:flex;align-items:center;gap:14px;margin-bottom:20px;padding-bottom:12px;border-bottom:2px solid var(--line)}
-.sec-icon{width:36px;height:36px;border-radius:50%;background:var(--cobalt);color:#fff;display:grid;place-items:center;flex:none}
-.sec-icon svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.sec-title{font-family:var(--caps);font-size:22px;letter-spacing:.05em;font-weight:600}
-.sec-title small{display:block;font-family:var(--caps);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);font-weight:400;margin-top:2px}
+/* SECTIONS */
+.sec{margin-top:56px}
+.sec-header{display:flex;align-items:baseline;gap:14px;margin-bottom:22px;border-bottom:1px solid var(--rule);padding-bottom:10px}
+.sec-icon{display:none}
+.sec-title{font-family:var(--serif);font-size:30px;font-weight:700;letter-spacing:-.01em}
+.sec-title small{display:inline-block;margin-left:12px;font-family:var(--caps);font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--cobalt);font-weight:400}
 
-/* RULES */
-.rules-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px;margin-bottom:28px}
-.rule{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 24px;border-left:5px solid var(--cobalt);position:relative;overflow:hidden}
-.rule::before{content:'\201C';position:absolute;top:-8px;right:12px;font-family:var(--serif);font-size:90px;line-height:1;color:var(--cobalt);opacity:.07;pointer-events:none}
-.rule h4{font-family:var(--serif);font-size:19px;font-weight:700;margin-bottom:8px}
-.rule p{font-family:var(--sans);font-size:15px;line-height:1.65;color:var(--muted)}
-.rule p b,.rule b{color:var(--ink)}
-.rule .ex{margin-top:12px;padding:10px 14px;border-radius:8px;background:var(--soft);font-family:var(--serif);font-size:14px;line-height:1.65;color:var(--muted);border-left:3px solid var(--cobalt)}
-.rule .ex b{color:var(--ink)}
+/* LESSON TEXT: two columns of rules, like an article */
+.rules-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 44px;margin-bottom:12px}
+.rule{padding:18px 0 22px;border-top:1px solid var(--line)}
+.rule h4{font-family:var(--serif);font-size:22px;font-weight:700;margin-bottom:8px}
+.rule p{font-size:16px;line-height:1.7;color:var(--ink)}
+.rule p b,.rule b{color:var(--ink);font-weight:900}
+.rule .ex{margin-top:12px;padding-left:14px;border-left:3px solid var(--cobalt);font-family:var(--serif);font-style:italic;font-size:16px;line-height:1.75;color:var(--muted)}
+.rule .ex b{font-style:normal;color:var(--ink)}
+.rules-grid .rule:first-child p::first-letter{float:left;font-family:var(--serif);font-weight:900;font-size:58px;line-height:.85;padding:4px 8px 0 0;color:var(--cobalt)}
 
-/* PRACTICE */
-.kick{font-family:var(--caps);font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--cobalt);margin:28px 0 14px;display:flex;align-items:center;gap:10px}
-.kick::after{content:'';flex:1;height:1px;background:var(--cobalt);opacity:.3}
-
-/* Q CARDS */
-.q{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin-bottom:14px;transition:box-shadow .2s}
-.q:hover{box-shadow:0 4px 20px rgba(0,0,0,.07)}
-.q .n{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:var(--cobalt);color:#fff;font-family:var(--caps);font-size:12px;font-weight:600;margin-bottom:10px;letter-spacing:0}
-.q .t{font-family:var(--serif);font-size:19px;line-height:1.5;margin-bottom:14px;color:var(--ink)}
+/* PRACTICE: a worksheet */
+.kick{font-family:var(--caps);font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--ink);margin:34px 0 4px;display:flex;align-items:center;gap:14px}
+.kick::after{content:'';flex:1;height:1px;background:var(--rule)}
+.q{display:grid;grid-template-columns:56px 1fr;column-gap:6px;padding:22px 0;border-bottom:1px solid var(--line)}
+.q>*{grid-column:2}
+.q .n{grid-column:1;grid-row:1 / span 4;font-family:var(--serif);font-size:38px;font-weight:900;line-height:1;color:var(--cobalt)}
+.q .t{font-family:var(--serif);font-size:21px;line-height:1.55;margin-bottom:14px}
+.q .t .gap{display:inline-block;min-width:5em;border-bottom:2px solid var(--ink);padding:0 4px;margin:0 3px;text-align:center;line-height:1.3}
+.q .t .gap.gok{border-color:var(--ok);color:var(--ok);font-weight:700}
+.q .t .gap.gbad{border-color:var(--bad);color:var(--ok);font-weight:700}
+.q .t .gap s{color:var(--bad);font-weight:400}
 .opts{display:flex;flex-wrap:wrap;gap:10px}
-.opt{border:1.5px solid var(--line);background:var(--bg);border-radius:10px;padding:10px 18px;font-size:15px;cursor:pointer;text-align:left;font-family:var(--sans);transition:border-color .18s,background .18s,transform .1s}
-.opt:hover:not(:disabled){border-color:var(--cobalt);background:var(--soft);transform:translateY(-1px)}
-.opt:disabled{cursor:default}
-.opt.ok{border-color:var(--ok)!important;background:var(--okbg)!important;color:var(--ok)!important}
-.opt.bad{border-color:var(--bad)!important;background:var(--badbg)!important;color:var(--bad)!important}
-.type{display:flex;gap:8px;flex-wrap:wrap}
-.type input{flex:1;min-width:180px;border:1.5px solid var(--line);background:var(--bg);border-radius:10px;padding:10px 14px;font-size:16px;transition:border-color .2s;outline:none}
+.opt{border:1.5px solid var(--ink);background:transparent;border-radius:999px;padding:8px 20px;font-size:15px;font-weight:700;cursor:pointer;transition:background .15s,color .15s}
+.opt:hover:not(:disabled){background:var(--ink);color:var(--bg)}
+.opt:disabled{cursor:default;opacity:.55}
+.opt.ok,.opt.bad{opacity:1}
+.opt.ok{border-color:var(--ok)!important;background:var(--ok)!important;color:#fff!important}
+.opt.bad{border-color:var(--bad)!important;background:transparent!important;color:var(--bad)!important;text-decoration:line-through}
+.type{display:flex;gap:10px;flex-wrap:wrap}
+.type input{flex:1;min-width:200px;border:0;border-bottom:2px solid var(--ink);background:transparent;padding:8px 2px;font-family:var(--serif);font-size:19px;outline:none}
 .type input:focus{border-color:var(--cobalt)}
-.type input.ok{border-color:var(--ok)!important;background:var(--okbg)!important}
-.type input.bad{border-color:var(--bad)!important;background:var(--badbg)!important}
-.chk{border:1.5px solid var(--cobalt);background:var(--cobalt);color:#fff;border-radius:10px;padding:10px 20px;font-weight:700;cursor:pointer;font-family:var(--caps);letter-spacing:.06em;transition:opacity .2s}
-.chk:hover:not(:disabled){opacity:.85}
-.chk:disabled{opacity:.5;cursor:default}
-.ans{display:none;margin-top:14px;padding:12px 16px;border-radius:10px;background:var(--soft);border-left:3px solid var(--cobalt);font-family:var(--serif);font-size:15px;line-height:1.6}
+.type input.ok{border-color:var(--ok);color:var(--ok)}
+.type input.bad{border-color:var(--bad);color:var(--bad)}
+.chk{border:1.5px solid var(--ink);background:var(--ink);color:var(--bg);border-radius:999px;padding:8px 22px;font-weight:700;cursor:pointer}
+.chk:disabled{opacity:.4;cursor:default}
+.ans{display:none;margin-top:12px;font-family:var(--serif);font-style:italic;font-size:16px;line-height:1.6;color:var(--muted)}
 .q.done .ans{display:block}
-.ans b{font-family:var(--caps);font-size:11px;letter-spacing:.1em}
+.ans b{font-family:var(--caps);font-style:normal;font-size:11px;letter-spacing:.2em;color:var(--cobalt);margin-right:6px}
 
 /* WORD MATCH */
-.game{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;margin-bottom:14px}
-.game p.how{font-family:var(--sans);font-size:14px;color:var(--muted);margin-bottom:16px}
-.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:10px 16px}
+.game{border:2px solid var(--rule);padding:26px;background:var(--card)}
+.game p.how{font-family:var(--serif);font-style:italic;font-size:16px;color:var(--muted);margin-bottom:18px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:10px 20px}
 .cols>div{display:flex;flex-direction:column;gap:8px}
-.mi{border:1.5px solid var(--line);background:var(--bg);border-radius:10px;padding:10px 14px;font-size:14px;line-height:1.4;cursor:pointer;text-align:left;transition:border-color .18s,background .18s}
-.cols>div:first-child .mi{font-weight:700;font-family:var(--sans)}
-.mi:hover:not(:disabled){border-color:var(--cobalt);background:var(--soft)}
+.mi{border:1px solid var(--line);background:var(--bg);padding:11px 14px;font-size:15px;line-height:1.4;cursor:pointer;text-align:left;transition:border-color .15s,background .15s}
+.cols>div:first-child .mi{font-family:var(--serif);font-size:18px;font-weight:700}
+.mi:hover:not(:disabled){border-color:var(--ink)}
 .mi.sel{border-color:var(--cobalt)!important;background:var(--soft)!important;color:var(--cobalt)!important}
 .mi.ok{border-color:var(--ok)!important;background:var(--okbg)!important;color:var(--ok)!important;cursor:default}
 .mi.bad{border-color:var(--bad)!important}
 .mi:disabled{cursor:default}
-.gfoot{display:flex;justify-content:space-between;align-items:center;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
-.gs{font-family:var(--caps);font-size:13px;letter-spacing:.08em;color:var(--muted)}
-.gshow{border:1.5px solid var(--line);background:none;border-radius:8px;padding:8px 14px;font-weight:600;cursor:pointer;font-size:13px;transition:border-color .2s,color .2s}
-.gshow:hover{border-color:var(--cobalt);color:var(--cobalt)}
+.gfoot{display:flex;justify-content:space-between;align-items:center;margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+.gs{font-family:var(--caps);font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+.gshow{border:1.5px solid var(--ink);background:none;border-radius:999px;padding:7px 16px;font-weight:700;cursor:pointer;font-size:13px}
 
-/* BAR */
-.bar{position:sticky;bottom:14px;margin-top:32px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px;box-shadow:0 12px 40px -10px rgba(0,0,0,.3);backdrop-filter:blur(10px)}
-.bar strong{font-family:var(--caps);font-size:13px;letter-spacing:.05em}
+/* SCORE STRIP */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--ink);color:var(--bg);padding:10px 24px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.bar strong{font-family:var(--caps);font-size:13px;letter-spacing:.12em;text-transform:uppercase;font-weight:400}
 .bar .btns{display:flex;gap:8px}
-.bar button{border:1.5px solid var(--line);background:none;border-radius:10px;padding:9px 14px;font-weight:700;cursor:pointer;font-size:13px;font-family:var(--caps);letter-spacing:.05em;transition:border-color .2s,color .2s}
-.bar button:hover{border-color:var(--cobalt);color:var(--cobalt)}
+.bar button{border:1px solid var(--bg);background:none;color:var(--bg);border-radius:999px;padding:7px 16px;font-weight:700;cursor:pointer;font-size:13px}
 .bar .main{background:var(--cobalt);border-color:var(--cobalt);color:#fff}
-.bar .main:hover{opacity:.88;color:#fff;border-color:var(--cobalt)}
 
 /* RESULT */
-.result{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.55);display:grid;place-items:center;padding:16px;backdrop-filter:blur(4px)}
+.result{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.6);display:grid;place-items:center;padding:16px}
 .result[hidden]{display:none}
-.r-card{background:var(--card);color:var(--ink);border-radius:20px;width:min(640px,100%);max-height:calc(100vh - 32px);overflow-y:auto;padding:32px;box-shadow:0 30px 80px rgba(0,0,0,.35)}
-.r-top{display:flex;gap:22px;align-items:center;margin-bottom:24px}
-.r-grade{width:90px;height:90px;border-radius:50%;background:linear-gradient(135deg,var(--cobalt),#3f51b5);color:#fff;display:grid;place-items:center;font-family:var(--serif);font-size:44px;font-weight:700;flex:none;box-shadow:0 8px 24px rgba(31,63,176,.4)}
-.r-score{font-family:var(--serif);font-size:44px;font-weight:700;line-height:1}
-.r-msg{color:var(--muted);margin-top:6px;font-weight:700;font-family:var(--caps);letter-spacing:.05em;font-size:14px}
-.r-btns{display:flex;gap:10px;margin:20px 0 24px}
-.r-btns button{border:1.5px solid var(--line);background:none;border-radius:10px;padding:11px 18px;font-weight:700;cursor:pointer;font-family:var(--caps);letter-spacing:.05em}
+.r-card{background:var(--bg);color:var(--ink);width:min(660px,100%);max-height:calc(100vh - 32px);overflow-y:auto;padding:34px;border-top:6px solid var(--cobalt)}
+.r-top{display:flex;gap:24px;align-items:center;margin-bottom:22px}
+.r-grade{width:96px;height:96px;border:3px solid var(--cobalt);border-radius:50%;color:var(--cobalt);display:grid;place-items:center;font-family:var(--serif);font-size:52px;font-weight:900;flex:none}
+.r-score{font-family:var(--serif);font-size:48px;font-weight:900;line-height:1}
+.r-msg{color:var(--muted);margin-top:6px;font-family:var(--serif);font-style:italic;font-size:18px}
+.r-btns{display:flex;gap:10px;margin:18px 0 26px}
+.r-btns button{border:1.5px solid var(--ink);background:none;border-radius:999px;padding:9px 20px;font-weight:700;cursor:pointer}
 .r-btns .main{background:var(--cobalt);border-color:var(--cobalt);color:#fff}
-.r-card h3{font-family:var(--serif);font-size:20px;margin-bottom:12px}
+.r-card h3{font-family:var(--serif);font-size:22px;margin-bottom:10px;border-bottom:1px solid var(--rule);padding-bottom:8px}
 .r-list{list-style:none}
-.r-list li{border-top:1px solid var(--line);padding:12px 0 12px 14px;border-left:4px solid var(--ok)}
+.r-list li{border-bottom:1px solid var(--line);padding:12px 0 12px 14px;border-left:3px solid var(--ok)}
 .r-list li.r-bad{border-left-color:var(--bad)}
-.r-q{font-family:var(--serif);font-size:16px;line-height:1.4}
-.r-a{font-size:13px;color:var(--muted);margin-top:4px;font-family:var(--sans)}
+.r-q{font-family:var(--serif);font-size:16px;line-height:1.45}
+.r-a{font-size:13px;color:var(--muted);margin-top:4px}
 .r-bad .r-a b:last-child{color:var(--ok)}
 
-/* FOOTER */
-footer{margin-top:60px;padding:32px;text-align:center;border-top:1px solid var(--line);font-family:var(--caps);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+footer{margin-top:70px;padding:26px 0;border-top:2px solid var(--rule);font-family:var(--caps);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);text-align:center}
 
-/* RESPONSIVE */
-@media(max-width:700px){
-  .hero-body{grid-template-columns:1fr;padding:36px 20px 16px}
-  .hero-cover-art{display:none}
-  .unit-banner{padding:28px 24px}
-  .unit-banner-art{display:none}
-  .wrap{padding:0 14px 100px}
-  .cols{grid-template-columns:1fr 1.3fr}
-  .mi{font-size:13px;padding:9px 10px}
-  .bar{flex-wrap:wrap}
+@media(max-width:760px){
+  .cover-top{padding:14px 18px}
+  .masthead{margin:0 18px}
+  .cover-lines{grid-template-columns:1fr;padding:22px 18px 30px}
+  .unit .unit-banner{grid-template-columns:1fr;gap:20px}
+  .unit-credit{position:static;margin-top:6px}
   .rules-grid{grid-template-columns:1fr}
-  .hero-title{font-size:52px}
-  .toc-strip{padding:0 12px}
+  .q{grid-template-columns:40px 1fr}
+  .q .n{font-size:28px}
+  .q .t{font-size:19px}
+  .wrap,.contents{padding-left:16px;padding-right:16px}
+  .cols{grid-template-columns:1fr 1.3fr}
+  .cols>div:first-child .mi{font-size:15px}
+  .mi{font-size:13px;padding:9px 10px}
+  .bar{padding:8px 12px}
+  .bar strong{font-size:11px;letter-spacing:.06em}
 }
+/* Accessibility and touch pass (UI/UX Pro Max priority checks) */
+.opt,.chk,.gshow,.bar button,.r-btns button,.theme{min-height:44px}
+.theme{min-width:44px}
+.mi{min-height:44px}
+:where(button,a,input):focus-visible{outline:3px solid var(--cobalt);outline-offset:3px}
+.type input:focus-visible{outline:3px solid var(--cobalt);outline-offset:4px}
+.unit-credit,.cover-credit{font-size:12px}
+.unit-pages,.ans b,.sec-title small,footer{font-size:12px}
+.mi.ok::before{content:'\2713\00a0'}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+
+/* each unit has its own colour, like the sections of a magazine */
+.u1{--cobalt:rgb(29,91,166);--soft:rgba(29,91,166,.08)}.u2{--cobalt:rgb(14,118,110);--soft:rgba(14,118,110,.08)}.u3{--cobalt:rgb(107,63,160);--soft:rgba(107,63,160,.08)}.uExp{--cobalt:rgb(163,84,22);--soft:rgba(163,84,22,.08)}.u4{--cobalt:rgb(194,54,31);--soft:rgba(194,54,31,.08)}.u5{--cobalt:rgb(163,40,94);--soft:rgba(163,40,94,.08)}.u6{--cobalt:rgb(58,118,28);--soft:rgba(58,118,28,.08)}
+[data-theme=dark] .u1{--cobalt:rgb(127,176,240);--soft:rgba(127,176,240,.1)}[data-theme=dark] .u2{--cobalt:rgb(94,209,196);--soft:rgba(94,209,196,.1)}[data-theme=dark] .u3{--cobalt:rgb(184,152,240);--soft:rgba(184,152,240,.1)}[data-theme=dark] .uExp{--cobalt:rgb(240,160,96);--soft:rgba(240,160,96,.1)}[data-theme=dark] .u4{--cobalt:rgb(238,106,77);--soft:rgba(238,106,77,.1)}[data-theme=dark] .u5{--cobalt:rgb(240,138,184);--soft:rgba(240,138,184,.1)}[data-theme=dark] .u6{--cobalt:rgb(154,216,120);--soft:rgba(154,216,120,.1)}
+.unit{border-top:4px solid var(--cobalt)}
+.unit .unit-banner::before{box-shadow:12px 12px 0 var(--soft)}
+.toc-strip a{border-top:3px solid var(--cobalt);padding-top:8px}
+.game{border-color:var(--cobalt)}
+.sec-header{border-bottom-color:var(--cobalt)}
 </style>
 </head>
 <body>
 
-<!-- HERO -->
-<div class="hero">
-  <svg class="hero-geo" viewBox="0 0 1200 500" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-    <circle cx="950" cy="80" r="230" fill="#4FC3F7"/>
-    <circle cx="80" cy="420" r="160" fill="#90CAF9"/>
-    <circle cx="1120" cy="380" r="100" fill="#E3F2FD"/>
-    <rect x="300" y="180" width="90" height="90" rx="12" fill="#fff" transform="rotate(25,345,225)"/>
-    <rect x="680" y="300" width="55" height="55" rx="8" fill="#4FC3F7" transform="rotate(-15,707,327)"/>
-    <polygon points="580,40 625,120 535,120" fill="#fff"/>
-    <polygon points="140,90 172,155 108,155" fill="#4FC3F7"/>
-    <ellipse cx="400" cy="430" rx="130" ry="32" fill="#fff" transform="rotate(-10,400,430)"/>
-    <circle cx="45" cy="45" r="32" fill="#4FC3F7"/>
-    <circle cx="1160" cy="45" r="55" fill="#90CAF9"/>
-    <line x1="0" y1="250" x2="1200" y2="250" stroke="#fff" stroke-width="0.8"/>
-  </svg>
-
-  <div class="hero-top-bar">
-    <span class="hero-logo">✦ ENGLISH 1 MAGAZINE</span>
-    <span>Grammar &amp; Words · Term 1</span>
+<header class="cover" style="--cover:url('https://upload.wikimedia.org/wikipedia/commons/thumb/d/dc/Curiosity_rover_selfie_at_Namib_Dune_Sol_1128_%2853678107023%29.jpg/1280px-Curiosity_rover_selfie_at_Namib_Dune_Sol_1128_%2853678107023%29.jpg')">
+  <div class="cover-top">
+    <span>Issue 1, Term 1</span>
+    <span>2026</span>
     <button class="theme" id="theme" aria-label="Switch theme">
       <svg class="moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
       <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
     </button>
   </div>
-
-  <div class="hero-body">
-    <div class="hero-text">
-      <div class="hero-eyebrow">Issue 1 · 2026</div>
-      <h1 class="hero-title">Grammar<br><em>&amp; Words</em></h1>
-      <p class="hero-subtitle">Your complete interactive guide to Units 1–5. Read the rules, then practice by choosing the right answer.</p>
-      <div class="hero-meta">
-        <span class="hero-pill">5 Units</span>
-        <span class="hero-pill">Pages 8 – 70</span>
-        <span class="hero-pill">Interactive Quiz</span>
-        <span class="hero-pill">Word Match Game</span>
-      </div>
-    </div>
-    <div class="hero-cover-art">
-      <svg width="260" height="260" viewBox="0 0 260 260" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <rect x="30" y="80" width="90" height="120" rx="6" fill="rgba(255,255,255,0.15)" stroke="rgba(255,255,255,0.4)" stroke-width="2"/>
-        <rect x="140" y="80" width="90" height="120" rx="6" fill="rgba(255,255,255,0.15)" stroke="rgba(255,255,255,0.4)" stroke-width="2"/>
-        <rect x="118" y="78" width="24" height="124" rx="4" fill="rgba(79,195,247,0.5)"/>
-        <line x1="45" y1="105" x2="108" y2="105" stroke="rgba(255,255,255,0.4)" stroke-width="1.5"/>
-        <line x1="45" y1="118" x2="108" y2="118" stroke="rgba(255,255,255,0.4)" stroke-width="1.5"/>
-        <line x1="45" y1="131" x2="108" y2="131" stroke="rgba(255,255,255,0.4)" stroke-width="1.5"/>
-        <line x1="45" y1="144" x2="80" y2="144" stroke="rgba(79,195,247,0.6)" stroke-width="1.5"/>
-        <line x1="45" y1="157" x2="108" y2="157" stroke="rgba(255,255,255,0.4)" stroke-width="1.5"/>
-        <line x1="45" y1="170" x2="108" y2="170" stroke="rgba(255,255,255,0.4)" stroke-width="1.5"/>
-        <line x1="152" y1="105" x2="215" y2="105" stroke="rgba(255,255,255,0.4)" stroke-width="1.5"/>
-        <line x1="152" y1="118" x2="215" y2="118" stroke="rgba(255,255,255,0.4)" stroke-width="1.5"/>
-        <line x1="152" y1="131" x2="215" y2="131" stroke="rgba(255,255,255,0.4)" stroke-width="1.5"/>
-        <line x1="152" y1="144" x2="215" y2="144" stroke="rgba(255,255,255,0.4)" stroke-width="1.5"/>
-        <line x1="152" y1="157" x2="190" y2="157" stroke="rgba(79,195,247,0.6)" stroke-width="1.5"/>
-        <line x1="152" y1="170" x2="215" y2="170" stroke="rgba(255,255,255,0.4)" stroke-width="1.5"/>
-        <g transform="rotate(-30,200,60)">
-          <rect x="195" y="20" width="10" height="60" rx="2" fill="#FFD54F"/>
-          <polygon points="195,80 205,80 200,96" fill="#FFCC02"/>
-          <rect x="195" y="20" width="10" height="8" fill="#B0BEC5"/>
-        </g>
-        <text x="28" y="68" font-size="18" fill="#4FC3F7" opacity="0.9">✦</text>
-        <text x="210" y="220" font-size="14" fill="rgba(255,255,255,0.5)">✦</text>
-        <text x="78" y="232" font-size="11" fill="rgba(79,195,247,0.6)">✦</text>
-      </svg>
-    </div>
+  <div class="masthead">
+    <h1>English One</h1>
+    <p>The grammar and words magazine</p>
   </div>
-</div>
+  <div class="cover-lines">
+    <div>
+      <div class="cover-head">The <em>Grammar</em> Issue</div>
+      <p class="cover-sub">Six units, read the lesson, then fill in every gap yourself.</p>
+    </div>
+    <ul class="cover-list">
+      <li><b>01</b>Big Changes</li>
+      <li><b>02</b>Careers</li>
+      <li><b>03</b>What Will Be, Will Be</li>
+      <li><b>04</b>The Art of Advertising</li>
+      <li><b>05</b>Did You Hurt Yourself?</li>
+      <li><b>06</b>Take My Advice</li>
+    </ul>
+  </div>
+  <span class="cover-credit">Cover: NASA/JPL-Caltech, Curiosity on Mars (public domain)</span>
+</header>
 
-<nav class="toc-strip" id="toc"></nav>
+<section class="contents">
+  <h2>In this issue</h2>
+  <nav class="toc-strip" id="toc"></nav>
+</section>
 
 <div class="wrap">
   <div id="units"></div>
   <div class="bar">
-    <strong id="score"></strong>
+    <strong id="score" aria-live="polite"></strong>
     <div class="btns">
       <button id="reveal">Finish</button>
       <button class="main" id="again">New test</button>
     </div>
   </div>
-  <footer>© 2026 iTsUae · All rights reserved · English 1 Grammar &amp; Words Magazine</footer>
+  <footer>© 2026 iTsUae. All rights reserved. Photos from Wikimedia Commons, NASA and the Library of Congress.</footer>
 </div>
 
 <div class="result" id="result" hidden></div>
@@ -462,99 +448,57 @@ const UNITS=[
     ['I didn\'t want to wake up late, ___ I used two alarm clocks.','so','because','A result, so we use so.'],
     ["I'm a careful driver. — ___",'So am I.','So do I.','Positive sentence with am, so we use So am I.'],
     ["I don't want to eat a lot of sugar. — ___",'Neither do I.','So do I.','Negative simple present, so we use Neither do I.'],
-    {t:'I once broke my arm. — So (auxiliary) ___ I.',accept:['did'],why:'Past simple (broke), so we use So did I.'}]}}
+    {t:'I once broke my arm. — So (auxiliary) ___ I.',accept:['did'],why:'Past simple (broke), so we use So did I.'}]}},
+ {n:6,title:'Take My Advice',pages:'Grammar p. 84, Reading p. 88, Form, Meaning and Function p. 92',
+  grammar:{rules:[
+    {h:'Should, ought to, might, could',p:'We use these to give <b>advice</b>. <b>Ought to</b> is a little stronger than <b>should</b>. <b>Might</b> and <b>could</b> are softer, more like ideas. Negative: <b>shouldn\'t</b>, <b>ought not to</b>.',ex:'You <b>should</b> see a doctor.<br>You <b>ought to</b> rest for a few days.<br>You <b>might</b> try swimming.<br>You <b>shouldn\'t</b> eat so much sugar.'},
+    {h:'Had better',p:'<b>Had better</b> is the strongest advice, almost a warning. We usually say <b>\'d better</b>. The negative is <b>\'d better not</b>. After it, use the base verb.',ex:'Should I take this medicine? You<b>\'d better</b> take it.<br>You<b>\'d better not</b> be late for the exam.'},
+    {h:'Two-word verbs',p:'Verb + particle. The meaning is often very different from the two words alone.',ex:'<b>put off</b> = postpone<br><b>give up</b> = stop doing<br><b>take up</b> = start (a hobby)<br><b>throw away</b> = get rid of<br><b>turn down</b> = refuse'},
+    {h:'Three-word verbs and objects',p:'<b>get along with</b> = be friendly with, <b>put up with</b> = accept something bad. A <b>pronoun</b> goes between the verb and the particle. A <b>noun</b> can go in either place.',ex:'Did you throw <b>them</b> away? (not throw away them)<br>I threw <b>the sneakers</b> away. / I threw away <b>the sneakers</b>.'}],
+   q:[
+    ['You look tired. You ___ go to bed early tonight.','should','shouldn\'t','It\'s good advice, so we use should.'],
+    ['You ___ eat so much junk food. It\'s bad for you.','shouldn\'t','should','Advice not to do something, so we use shouldn\'t.'],
+    ['It\'s very cold outside. You\'d better ___ a coat.','wear','to wear','After had better we use the base verb.'],
+    ['The exam is tomorrow. You\'d better ___ late tonight.','not stay up','don\'t stay up','The negative is had better not + verb.'],
+    ['Which advice is the strongest?','You\'d better see a doctor.','You might see a doctor.','You could see a doctor.','Had better is the strongest. Might and could are soft.'],
+    ['You ___ to drink more water every day.','ought','should','Only ought is followed by to.'],
+    ['If you\'re bored, you ___ try a new hobby.','might','ought','Might + base verb gives a soft idea. Ought needs to.'],
+    ['They ___ the meeting until next week. (postpone)','put off','put up','put off means postpone.'],
+    ['He ___ eating sweets because of his health. (stop)','gave up','gave away','give up means stop doing something.'],
+    ['I\'m going to ___ karate this summer. (start)','take up','take off','take up means start a hobby or sport.'],
+    ['The committee ___ my proposal. (refuse)','turned down','turned off','turn down means refuse.'],
+    ['I get along well ___ my new classmates.','with','to','The three-word verb is get along with.'],
+    ['My old sneakers were broken, so I threw ___.','them away','away them','A pronoun goes between the verb and the particle.'],
+    {t:'Our neighbours are so noisy. I can\'t ___ the noise anymore. (tolerate, three words)',accept:['put up with'],why:'put up with means accept something bad.'},
+    {t:'Your tooth hurts? You (had better / see) ___ a dentist.',accept:["'d better see",'had better see'],why:'had better + base verb: you\'d better see.'}]},
+  fmf:{rules:[
+    {h:'How much or how many?',p:'Use <b>how much</b> with things we can\'t count (water, time, fruit). Use <b>how many</b> with plural things we can count (sisters, hours, vegetables).',ex:'<b>How much</b> water do you drink?<br><b>How many</b> hours do you sleep?'},
+    {h:'a lot of, a few, a little',p:'<b>a lot of / lots of</b> with both kinds. <b>a few</b> with plural count nouns. <b>a little</b> with noncount nouns. In negatives we often use <b>not many</b> and <b>not much</b>.',ex:'I eat <b>a lot of</b> fruit.<br>I eat <b>a few</b> carrots a week.<br>Add <b>a little</b> salt.<br>I don\'t eat <b>many</b> sweets.'},
+    {h:'Clauses with when',p:'Use <b>when</b> to talk about what you do or how you feel in a situation.',ex:'<b>When</b> I have a cold, I take some aspirin.<br>How do you feel <b>when</b> you exercise? I feel great!'},
+    {h:'Words for health',p:'<b>painkiller</b> for a headache or toothache, <b>cough syrup</b> for a cough, a <b>cream</b> for a rash, <b>vitamins</b> to stay strong, and rest when you have <b>flu</b>.',ex:'What do you do <b>when</b> you have a headache?<br>I take a <b>painkiller</b>.'}],
+   q:[
+    ['How ___ water do you drink?','much','many','water is noncount, so we use much.'],
+    ['How ___ sisters do you have?','many','much','sisters is a plural count noun, so we use many.'],
+    ['I eat a ___ green vegetables every day.','few','little','vegetables is plural and countable, so a few.'],
+    ['Just add a ___ salt. Too much isn\'t healthy.','little','few','salt is noncount, so a little.'],
+    ['I don\'t eat ___ fruit.','much','many','fruit is noncount, so not much.'],
+    ['She drinks ___ milk every day.','a lot of','many','milk is noncount, so a lot of (not many).'],
+    ['What do you do when you have a headache? I take a ___.','painkiller','cough syrup','A painkiller helps with pain.'],
+    ['When I have a cough, I take some ___.','cough syrup','cream','Cough syrup is medicine for a cough.'],
+    ['For a rash on your skin, you should use a ___.','cream','painkiller','You put a cream on your skin.'],
+    ['How do you feel when you don\'t sleep well? I feel ___.','tired','great','No sleep makes you tired.'],
+    ['When you have flu, you\'d better ___ in bed.','stay','staying','had better + base verb.'],
+    {t:'How (much / many) ___ hours do you exercise a week?',accept:['many'],why:'hours is plural and countable, so how many.'},
+    {t:'I\'m too busy. I don\'t spend (much / many) ___ time at the gym.',accept:['much'],why:'time is noncount, so not much.'}]},
+  reading:{title:'Breaking the Habit: Getting Healthy',words:[
+    ['addiction','not being able to stop doing something harmful'],['stick to','to keep going with a plan or decision'],['cut down on','to eat or do less of something'],
+    ['gradually','slowly, little by little'],['feel down','to feel sad'],['nutritious','full of things that keep your body healthy'],
+    ['bland','with very little taste'],['condiments','sauces like ketchup that you add to food'],['achievable','possible to reach or do']]}}
 ];
 
-/* UNIT ARTS (inline SVG per unit) */
-const ART={
-1:`<svg width="150" height="130" viewBox="0 0 150 130" fill="none" xmlns="http://www.w3.org/2000/svg">
-<rect x="8" y="65" width="20" height="58" rx="2" fill="rgba(255,255,255,0.22)"/>
-<rect x="34" y="45" width="26" height="78" rx="2" fill="rgba(255,255,255,0.28)"/>
-<rect x="66" y="26" width="18" height="97" rx="2" fill="rgba(255,255,255,0.32)"/>
-<rect x="90" y="50" width="24" height="73" rx="2" fill="rgba(255,255,255,0.22)"/>
-<rect x="120" y="60" width="18" height="63" rx="2" fill="rgba(255,255,255,0.18)"/>
-<rect x="12" y="75" width="6" height="6" rx="1" fill="rgba(79,195,247,0.6)"/>
-<rect x="38" y="55" width="6" height="6" rx="1" fill="rgba(79,195,247,0.6)"/>
-<rect x="38" y="68" width="6" height="6" rx="1" fill="rgba(79,195,247,0.4)"/>
-<rect x="70" y="36" width="5" height="5" rx="1" fill="rgba(79,195,247,0.6)"/>
-<rect x="70" y="48" width="5" height="5" rx="1" fill="rgba(79,195,247,0.5)"/>
-<g transform="translate(108,4) rotate(15)">
-<ellipse cx="10" cy="20" rx="8" ry="16" fill="rgba(255,255,255,0.45)"/>
-<polygon points="10,2 2,20 18,20" fill="rgba(79,195,247,0.8)"/>
-<ellipse cx="10" cy="38" rx="5" ry="4" fill="rgba(255,180,0,0.65)"/>
-</g>
-<circle cx="18" cy="14" r="2" fill="rgba(255,255,255,0.7)"/>
-<circle cx="46" cy="8" r="1.5" fill="rgba(255,255,255,0.5)"/>
-<circle cx="88" cy="12" r="2" fill="rgba(79,195,247,0.8)"/>
-</svg>`,
-2:`<svg width="150" height="130" viewBox="0 0 150 130" fill="none" xmlns="http://www.w3.org/2000/svg">
-<rect x="28" y="52" width="94" height="66" rx="8" fill="rgba(255,255,255,0.28)" stroke="rgba(255,255,255,0.45)" stroke-width="2"/>
-<rect x="52" y="42" width="46" height="18" rx="6" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2"/>
-<line x1="28" y1="76" x2="122" y2="76" stroke="rgba(255,255,255,0.35)" stroke-width="1.5"/>
-<rect x="65" y="70" width="20" height="12" rx="3" fill="rgba(255,255,255,0.4)"/>
-<circle cx="118" cy="28" r="15" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="2.5"/>
-<circle cx="118" cy="28" r="6" fill="rgba(255,255,255,0.3)"/>
-<rect x="115" y="10" width="6" height="8" rx="2" fill="rgba(255,255,255,0.4)"/>
-<rect x="115" y="40" width="6" height="8" rx="2" fill="rgba(255,255,255,0.4)"/>
-<rect x="99" y="25" width="8" height="6" rx="2" fill="rgba(255,255,255,0.4)"/>
-<rect x="131" y="25" width="8" height="6" rx="2" fill="rgba(255,255,255,0.4)"/>
-<circle cx="35" cy="30" r="10" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="2"/>
-<circle cx="35" cy="30" r="4" fill="rgba(255,255,255,0.2)"/>
-<rect x="33" y="17" width="4" height="6" rx="1" fill="rgba(255,255,255,0.3)"/>
-<rect x="33" y="37" width="4" height="6" rx="1" fill="rgba(255,255,255,0.3)"/>
-<rect x="22" y="28" width="6" height="4" rx="1" fill="rgba(255,255,255,0.3)"/>
-<rect x="43" y="28" width="6" height="4" rx="1" fill="rgba(255,255,255,0.3)"/>
-</svg>`,
-3:`<svg width="150" height="130" viewBox="0 0 150 130" fill="none" xmlns="http://www.w3.org/2000/svg">
-<circle cx="75" cy="78" r="42" fill="rgba(255,255,255,0.14)" stroke="rgba(255,255,255,0.3)" stroke-width="2"/>
-<ellipse cx="75" cy="78" rx="64" ry="17" fill="none" stroke="rgba(255,255,255,0.38)" stroke-width="2"/>
-<path d="M46 78 Q56 64 75 67 Q94 64 104 78" stroke="rgba(255,255,255,0.28)" stroke-width="1.5" fill="none"/>
-<circle cx="128" cy="22" r="13" fill="rgba(255,255,255,0.18)" stroke="rgba(255,255,255,0.4)" stroke-width="1.5"/>
-<circle cx="13" cy="18" r="2" fill="rgba(255,255,255,0.8)"/>
-<circle cx="28" cy="8" r="1.5" fill="rgba(255,255,255,0.6)"/>
-<circle cx="136" cy="58" r="2" fill="rgba(255,255,255,0.7)"/>
-<circle cx="18" cy="108" r="1.5" fill="rgba(255,255,255,0.5)"/>
-<circle cx="142" cy="108" r="2" fill="rgba(255,255,255,0.6)"/>
-<text x="6" y="42" font-size="12" fill="rgba(255,255,255,0.6)">✦</text>
-<text x="122" y="102" font-size="10" fill="rgba(255,255,255,0.4)">✦</text>
-</svg>`,
-'Exp.':`<svg width="150" height="130" viewBox="0 0 150 130" fill="none" xmlns="http://www.w3.org/2000/svg">
-<ellipse cx="75" cy="68" rx="58" ry="28" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="2.5"/>
-<circle cx="75" cy="68" r="17" fill="rgba(255,255,255,0.22)" stroke="rgba(255,255,255,0.5)" stroke-width="2"/>
-<circle cx="75" cy="68" r="7" fill="rgba(255,255,255,0.4)"/>
-<circle cx="79" cy="64" r="3" fill="rgba(255,255,255,0.7)"/>
-<line x1="75" y1="40" x2="75" y2="30" stroke="rgba(255,255,255,0.4)" stroke-width="1.5"/>
-<line x1="62" y1="44" x2="57" y2="35" stroke="rgba(255,255,255,0.4)" stroke-width="1.5"/>
-<line x1="88" y1="44" x2="93" y2="35" stroke="rgba(255,255,255,0.4)" stroke-width="1.5"/>
-<line x1="52" y1="56" x2="44" y2="50" stroke="rgba(255,255,255,0.3)" stroke-width="1.5"/>
-<line x1="98" y1="56" x2="106" y2="50" stroke="rgba(255,255,255,0.3)" stroke-width="1.5"/>
-<path d="M15 68 Q38 54 75 68 Q112 82 135 68" stroke="rgba(255,255,255,0.32)" stroke-width="2" fill="none"/>
-<text x="8" y="28" font-size="14" fill="rgba(255,220,0,0.75)">✦</text>
-<text x="128" y="33" font-size="10" fill="rgba(255,220,0,0.5)">✦</text>
-<text x="66" y="124" font-size="12" fill="rgba(255,220,0,0.4)">✦</text>
-</svg>`,
-4:`<svg width="150" height="130" viewBox="0 0 150 130" fill="none" xmlns="http://www.w3.org/2000/svg">
-<path d="M18 52 L76 33 L76 97 L18 76 Z" fill="rgba(255,255,255,0.28)" stroke="rgba(255,255,255,0.45)" stroke-width="2"/>
-<rect x="6" y="52" width="14" height="26" rx="4" fill="rgba(255,255,255,0.33)" stroke="rgba(255,255,255,0.4)" stroke-width="1.5"/>
-<path d="M76 33 Q124 28 134 63 Q124 98 76 97 Z" fill="rgba(255,255,255,0.18)" stroke="rgba(255,255,255,0.4)" stroke-width="2"/>
-<path d="M142 48 Q152 63 142 78" stroke="rgba(255,255,255,0.5)" stroke-width="2" fill="none"/>
-<path d="M146 40 Q158 63 146 86" stroke="rgba(255,255,255,0.3)" stroke-width="1.5" fill="none"/>
-<text x="28" y="23" font-size="14" fill="rgba(255,220,0,0.75)">✦</text>
-<text x="96" y="18" font-size="10" fill="rgba(255,255,255,0.5)">★</text>
-<circle cx="106" cy="114" r="6" fill="rgba(255,255,255,0.18)"/>
-<circle cx="124" cy="106" r="4" fill="rgba(255,255,255,0.14)"/>
-</svg>`,
-5:`<svg width="150" height="130" viewBox="0 0 150 130" fill="none" xmlns="http://www.w3.org/2000/svg">
-<rect x="52" y="28" width="46" height="76" rx="10" fill="rgba(255,255,255,0.14)" stroke="rgba(255,255,255,0.4)" stroke-width="2"/>
-<rect x="36" y="45" width="78" height="42" rx="10" fill="rgba(255,255,255,0.14)" stroke="rgba(255,255,255,0.4)" stroke-width="2"/>
-<rect x="64" y="43" width="22" height="46" rx="4" fill="rgba(255,255,255,0.3)"/>
-<rect x="48" y="59" width="54" height="16" rx="4" fill="rgba(255,255,255,0.3)"/>
-<path d="M116 23 C116 18 111 14 106 18 C101 14 96 18 96 23 C96 30 106 38 106 38 C106 38 116 30 116 23Z" fill="rgba(255,255,255,0.4)"/>
-<circle cx="18" cy="38" r="5" fill="rgba(255,255,255,0.2)"/>
-<circle cx="136" cy="98" r="7" fill="rgba(255,255,255,0.14)"/>
-<circle cx="28" cy="108" r="4" fill="rgba(255,255,255,0.2)"/>
-</svg>`
-};
+/* one photo and a short intro line per unit */
+const PHOTO={'1':['https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/The_Blue_Marble.jpg/1280px-The_Blue_Marble.jpg','Photo: NASA, Apollo 17 (public domain)'],'2':['https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/French_archaeologists_at_work_2015_Pompeii.jpg/1280px-French_archaeologists_at_work_2015_Pompeii.jpg','Photo: Archaeologists at Pompeii (CC0)'],'3':['https://upload.wikimedia.org/wikipedia/commons/thumb/d/dc/Curiosity_rover_selfie_at_Namib_Dune_Sol_1128_%2853678107023%29.jpg/1280px-Curiosity_rover_selfie_at_Namib_Dune_Sol_1128_%2853678107023%29.jpg','Photo: NASA/JPL-Caltech, Curiosity on Mars (public domain)'],'Exp.':['https://upload.wikimedia.org/wikipedia/commons/d/db/Egyptian_18th_Dynasty_-_Musicians_and_a_Dancer_from_the_Tomb_of_Nakht_New_Kingdom_cropped.jpg','Image: Tomb of Nakht, Egypt (public domain)'],'4':['https://upload.wikimedia.org/wikipedia/commons/1/13/Harrisburg%2C_PA._Amity_Hall_Billboard_Advertising%2C_1938_by_Sheldon_Dick.jpg','Photo: Billboards, 1938, Library of Congress (public domain)'],'5':['https://upload.wikimedia.org/wikipedia/commons/d/de/Bandaging_an_injured_arm_as_part_of_a_course_in_first_aid_8d21269v.jpg','Photo: First aid class, Library of Congress (public domain)'],'6':['https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/Healthy_Breakfast_1_%28Unsplash%29.jpg/1280px-Healthy_Breakfast_1_%28Unsplash%29.jpg','Photo: Healthy breakfast (CC0)']};
+const DECK={'1':'How our world is changing, and the tenses we use to talk about it.','2':'Jobs, skills and how long you have been doing something.','3':'Predictions, plans and talking about the future.','Exp.':'Back to ancient Egypt, and the words from the reading.','4':'Ads, products and how we compare things.','5':'Accidents, reasons and results.','6':'Everyday problems, good advice and healthy habits.'};
 
 const unitCls=n=>typeof n==='number'?'u'+n:'uExp';
 const $=id=>document.getElementById(id);
@@ -564,47 +508,48 @@ const label=u=>typeof u.n==='number'?'Unit '+u.n:'Expansion';
 
 function qCard(q,n){
   const i=QS.push(q)-1;
-  const badge=`<div class="n">${n}</div>`;
+  const badge=`<div class="n">${n}</div>`,gap=t=>t.replace(/_{3}/g,'<span class="gap">&nbsp;</span>');
   if(Array.isArray(q)){
     const opts=shuffle(q.slice(1,-1));
-    return `<div class="q" data-i="${i}">${badge}<div class="t">${q[0]}</div><div class="opts">${opts.map(o=>`<button class="opt" data-ok="${o===q[1]?1:0}">${o}</button>`).join('')}</div><div class="ans"><b>ANSWER:</b> ${q[1]}. ${q.at(-1)}</div></div>`;
+    return `<div class="q" data-i="${i}">${badge}<div class="t">${gap(q[0])}</div><div class="opts">${opts.map(o=>`<button class="opt" data-ok="${o===q[1]?1:0}">${o}</button>`).join('')}</div><div class="ans"><b>ANSWER:</b> ${q[1]}. ${q.at(-1)}</div></div>`;
   }
-  return `<div class="q" data-i="${i}">${badge}<div class="t">${q.t}</div><div class="type"><input aria-label="Your answer" autocomplete="off"><button class="chk">Check</button></div><div class="ans"><b>ANSWER:</b> ${q.accept[0]}. ${q.why}</div></div>`;
+  return `<div class="q" data-i="${i}">${badge}<div class="t">${gap(q.t)}</div><div class="type"><input aria-label="Your answer" autocomplete="off"><button class="chk">Check</button></div><div class="ans"><b>ANSWER:</b> ${q.accept[0]}. ${q.why}</div></div>`;
 }
 
 const rulesHtml=rs=>`<div class="rules-grid">${rs.map(r=>`<div class="rule"><h4>${r.h}</h4><p>${r.p}</p>${r.ex?`<div class="ex">${r.ex}</div>`:''}</div>`).join('')}</div>`;
 
 function game(r){
   const ws=r.words,order=shuffle(ws.map((_,i)=>i));
-  return `<div class="game"><p class="how">💡 Choose a word on the left, then click its meaning on the right.</p><div class="cols"><div>${ws.map((w,i)=>`<button class="mi" data-w="${i}">${w[0]}</button>`).join('')}</div><div>${order.map(i=>`<button class="mi" data-m="${i}">${ws[i][1]}</button>`).join('')}</div></div><div class="gfoot"><span class="gs">0 / ${ws.length} matched</span><button class="gshow">Show answers</button></div></div>`;
+  return `<div class="game"><p class="how">Choose a word on the left, then its meaning on the right.</p><div class="cols"><div>${ws.map((w,i)=>`<button class="mi" data-w="${i}">${w[0]}</button>`).join('')}</div><div>${order.map(i=>`<button class="mi" data-m="${i}">${ws[i][1]}</button>`).join('')}</div></div><div class="gfoot"><span class="gs">0 / ${ws.length} matched</span><button class="gshow">Show answers</button></div></div>`;
 }
 
 function build(){
   QS.length=0;
-  $('toc').innerHTML=UNITS.map((u,k)=>`<a href="#u${k}">${label(u)}</a>`).join('');
+  $('toc').innerHTML=UNITS.map((u,k)=>`<a href="#u${k}" class="${unitCls(u.n)}"><img src="${(PHOTO[u.n]||[''])[0]}" alt="" loading="lazy"><div class="tn">${typeof u.n==='number'?String(u.n).padStart(2,'0'):'+'}</div><div class="tt">${u.title}</div></a>`).join('');
   $('units').innerHTML=UNITS.map((u,k)=>{
     const cls=unitCls(u.n);
-    const art=ART[u.n]||'';
+    const [img,credit]=PHOTO[u.n]||['',''];
     let html=`<section class="unit ${cls}" id="u${k}">
-      <div class="unit-banner">
+      <div class="unit-banner" style="--img:url('${img}')">
         <div class="unit-banner-text">
           <div class="unit-label">${label(u)}</div>
           <h2 class="unit-title">${u.title}</h2>
+          <p class="unit-deck">${DECK[u.n]||''}</p>
           <div class="unit-pages">${u.pages}</div>
         </div>
-        <div class="unit-banner-art">${art}</div>
+        <div class="unit-credit">${credit}</div>
       </div>`;
     let n=0;
     const draw=qs=>shuffle(qs).slice(0,PER).map(q=>qCard(q,++n)).join('');
-    if(u.grammar)html+=`<div class="sec"><div class="sec-header"><div class="sec-icon"><svg viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></div><div class="sec-title">Grammar<small>Rules &amp; Practice</small></div></div>${rulesHtml(u.grammar.rules)}<div class="kick">Practice Questions</div>${draw(u.grammar.q)}</div>`;
-    if(u.fmf)html+=`<div class="sec"><div class="sec-header"><div class="sec-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/></svg></div><div class="sec-title">Form, Meaning and Function<small>Practice</small></div></div>${rulesHtml(u.fmf.rules)}<div class="kick">Practice Questions</div>${draw(u.fmf.q)}</div>`;
+    if(u.grammar)html+=`<div class="sec"><div class="sec-header"><div class="sec-icon"><svg viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></div><div class="sec-title">Grammar<small>The lesson</small></div></div>${rulesHtml(u.grammar.rules)}<div class="kick">Your turn</div>${draw(u.grammar.q)}</div>`;
+    if(u.fmf)html+=`<div class="sec"><div class="sec-header"><div class="sec-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/></svg></div><div class="sec-title">Form, Meaning and Function<small>The lesson</small></div></div>${rulesHtml(u.fmf.rules)}<div class="kick">Your turn</div>${draw(u.fmf.q)}</div>`;
     if(u.reading)html+=`<div class="sec"><div class="sec-header"><div class="sec-icon"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div><div class="sec-title">Reading Words<small>${u.reading.title}</small></div></div>${game(u.reading)}</div>`;
     return html+'</section>';
   }).join('');
   score();
 }
 
-const norm=s=>s.toLowerCase().replace(/['`]/g,"'").replace(/\s+/g,' ').trim();
+const norm=s=>s.toLowerCase().replace(/[’'`]/g,"'").replace(/\s+/g,' ').trim();
 function mark(qEl,picked){
   if(qEl.classList.contains('done'))return;
   const q=QS[qEl.dataset.i];qEl.classList.add('done');
@@ -619,10 +564,18 @@ function mark(qEl,picked){
     inp.disabled=true;qEl.querySelector('.chk').disabled=true;inp.classList.add(right?'ok':'bad');
     qEl.dataset.right=right?1:0;
   }
+  fillGaps(qEl,q);
   score();
 }
 
-function gScore(g){const n=g.querySelectorAll('[data-w]').length,m=g.querySelectorAll('[data-w].ok').length;g.querySelector('.gs').textContent=m===n?`All ${n} done! 🎉`:`${m} / ${n} matched`}
+// write the answer into the sentence's blanks: green when right, red with the right answer next to it when wrong
+function fillGaps(qEl,q){
+  const right=Array.isArray(q)?q[1]:q.accept[0],gaps=[...qEl.querySelectorAll('.t .gap')];if(!gaps.length)return;
+  const parts=s=>{const p=s.split(/ … | \/ /);return p.length===gaps.length?p:[s]};
+  const R=parts(right),Y=qEl.dataset.your?parts(qEl.dataset.your):[],ok=qEl.dataset.right==='1';
+  gaps.forEach((g,i)=>{if(i>=R.length)return;const same=ok||(Y[i]&&norm(Y[i])===norm(R[i]));g.innerHTML=same?esc(R[i]):(Y[i]?`<s>${esc(Y[i])}</s> `:'')+esc(R[i]);g.classList.add(same?'gok':'gbad')});
+}
+function gScore(g){const n=g.querySelectorAll('[data-w]').length,m=g.querySelectorAll('[data-w].ok').length;g.querySelector('.gs').textContent=m===n?`All ${n} done!`:`${m} / ${n} matched`}
 function pick(b){
   const g=b.closest('.game');
   if(b.dataset.w!==undefined){g.querySelectorAll('.sel').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');return}
@@ -636,19 +589,19 @@ function showGame(g){g.querySelectorAll('[data-w]').forEach(w=>{const m=g.queryS
 function score(){
   const done=document.querySelectorAll('.q.done'),right=[...done].filter(q=>q.dataset.right==='1').length;
   const words=document.querySelectorAll('[data-w]').length,matched=document.querySelectorAll('[data-w].ok').length;
-  $('score').textContent=`✅ ${right} right · ${done.length}/${QS.length} answered · 📝 ${matched}/${words} words`;
+  $('score').textContent=`${right} right, ${done.length} of ${QS.length} answered. Words: ${matched} of ${words}`;
   if(done.length===QS.length&&!resultShown){resultShown=true;setTimeout(showResult,600)}
 }
 
 let resultShown=false;
-const grade=p=>p>=90?['A','Excellent! 🌟']:p>=80?['B','Very good! 👍']:p>=70?['C','Good! 😊']:p>=60?['D','Pass 📚']:['F','Keep practising 💪'];
+const grade=p=>p>=90?['A','Excellent']:p>=80?['B','Very good']:p>=70?['C','Good']:p>=60?['D','Pass']:['F','Needs more practice'];
 function showResult(){
   const qs=[...document.querySelectorAll('.q')],right=qs.filter(q=>q.dataset.right==='1').length,p=Math.round(right/qs.length*100),[g,msg]=grade(p);
   const row=q=>{
     const d=QS[q.dataset.i],ok=q.dataset.right==='1',ans=Array.isArray(d)?d[1]:d.accept[0];
     return `<li class="${ok?'r-ok':'r-bad'}"><div class="r-q">${Array.isArray(d)?d[0]:d.t}</div><div class="r-a">${ok?'✔':'✘'} Your answer: <b>${q.dataset.your?esc(q.dataset.your):'—'}</b>${ok?'':`, correct: <b>${ans}</b>`}</div></li>`;
   };
-  $('result').innerHTML=`<div class="r-card" role="dialog" aria-modal="true" aria-label="Your result"><div class="r-top"><div class="r-grade">${g}</div><div><div class="r-score">${right} / ${qs.length}</div><div class="r-msg">${p}% · ${msg}</div></div></div>
+  $('result').innerHTML=`<div class="r-card" role="dialog" aria-modal="true" aria-label="Your result"><div class="r-top"><div class="r-grade">${g}</div><div><div class="r-score">${right} / ${qs.length}</div><div class="r-msg">${p}%, ${msg}</div></div></div>
     <div class="r-btns"><button class="main" id="rNew">New test</button><button id="rClose">Back to lesson</button></div>
     <h3>Check your answers</h3><ol class="r-list">${qs.filter(q=>q.dataset.right!=='1').concat(qs.filter(q=>q.dataset.right==='1')).map(row).join('')}</ol></div>`;
   $('result').hidden=false;document.body.style.overflow='hidden';
